@@ -311,7 +311,7 @@ const matElem = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.
 function paramBuilder(f) {
   const [ox, oy] = f.o, [dx, dy] = f.dir, [nx, ny] = f.n, z0 = f.z0;
   const W = { putz: { pos: [], uv: [], col: [] }, bruchstein: { pos: [], uv: [], col: [] } };
-  const E = { pos: [], col: [] };
+  const E = { pos: [], col: [] }, T = [];
   const c = new THREE.Color();
   const P = (s, y, d) => [ox + dx * s + nx * d, z0 + y, -(oy + dy * s + ny * d)];
   const tri = (A, a, b, cc, col) => { for (const v of [a, b, cc]) { A.pos.push(...v); A.col.push(col.r, col.g, col.b); } };
@@ -405,6 +405,10 @@ function paramBuilder(f) {
       for (const s of [e.x, e.x + e.w - 0.03]) for (let d = 0.05; d < e.tiefe; d += 0.13) box(s, s + 0.03, e.y, e.y + e.gelaender, d, d + 0.02, "#1d1d1d");
     } else if (e.typ === "band") {
       box(0, f.W, e.y, e.y + e.h, 0, e.tiefe, e.farbe);
+    } else if (e.typ === "relief") { // Pilaster, Verdachungen, Lisenen
+      box(e.x, e.x + e.w, e.y, e.y + e.h, 0, e.tiefe, e.farbe);
+    } else if (e.typ === "schrift") {
+      T.push({ q: [P(e.x, e.y, 0.03), P(e.x + e.w, e.y, 0.03), P(e.x + e.w, e.y + e.h, 0.03), P(e.x, e.y + e.h, 0.03)], text: e.text, farbe: e.farbe, w: e.w, h: e.h });
     } else if (e.typ === "feld") { // Farbfeld, ausgespart um Öffnungen
       const sh = new THREE.Shape(); sh.moveTo(e.x, e.y); sh.lineTo(e.x + e.w, e.y); sh.lineTo(e.x + e.w, e.y + e.h); sh.lineTo(e.x, e.y + e.h); sh.lineTo(e.x, e.y);
       for (const o of openings) if (o.x > e.x && o.x + o.w < e.x + e.w && o.y >= e.y - 0.01 && o.y + o.h <= e.y + e.h + 0.01) { const hp = new THREE.Path(); holePath(o, hp); sh.holes.push(hp); }
@@ -421,7 +425,18 @@ function paramBuilder(f) {
         box(s - 0.015, s + 0.105, e.y + 0.3, e.y + 0.42, 0.01, 0.17, e.farbe, 0.95); }
     }
   }
-  return { W, E, wall, element };
+  return { W, E, T, wall, element };
+}
+function textMesh(t) { // Schriftzug als Textur
+  const cv = document.createElement("canvas"); cv.width = 1024; cv.height = Math.max(32, Math.round(1024 * t.h / t.w));
+  const g = cv.getContext("2d"); g.fillStyle = t.farbe; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = `600 ${Math.round(cv.height * 0.85)}px Georgia, serif`; g.fillText(t.text, 512, cv.height / 2, 1000);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const geo = new THREE.BufferGeometry(), [a, b, c2, d] = t.q;
+  geo.setAttribute("position", new THREE.Float32BufferAttribute([...a, ...b, ...c2, ...a, ...c2, ...d], 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
+  geo.computeVertexNormals();
+  return new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
 }
 const HOLZ_JS = "#6b4a2f";
 
@@ -590,6 +605,7 @@ function buildBuildings(d) {
       const m = new THREE.Mesh(g, mat); m.userData = { tile: d, bIndex: bi, param: name };
       meshes.push(m);
     }
+    for (const t of B.T) meshes.push(textMesh(t));
   }
   return [meshes, rings];
 }
