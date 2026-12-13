@@ -316,7 +316,7 @@ const touch = matchMedia("(pointer: coarse)").matches;
 document.getElementById("go").onclick = () => {
   startEl.style.display = "none";
   if (touch) document.getElementById("joy").style.display = "block";
-  else renderer.domElement.requestPointerLock();
+  else { try { const r = renderer.domElement.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 };
 document.addEventListener("pointerlockchange", () => {
   locked = document.pointerLockElement === renderer.domElement;
