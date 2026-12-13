@@ -1,0 +1,74 @@
+[
+ {
+  "name": "Ajuntament (Plaça de l'Ajuntament 1)",
+  "tex": "facades/f000.jpg",
+  "edges": [
+   {
+    "id": "0241301ED3904S_part1",
+    "k": 5,
+    "u0": 0.0,
+    "u1": 1.0
+   }
+  ],
+  "z0": 131.0,
+  "z1": 144.0,
+  "quelle": "https://www.mapillary.com/app/?pKey=1138121459986987",
+  "fotograf": "multimaze",
+  "aufnahme": 1500980657904,
+  "lizenz": "CC BY-SA 4.0"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 14 (blaue Persianes, sa Gripia)",
+  "tex": "facades/f001.jpg",
+  "edges": [
+   {
+    "id": "0141404ED3904S_part6",
+    "k": 7,
+    "u0": 0.0,
+    "u1": 0.4214
+   },
+   {
+    "id": "0141404ED3904S_part1",
+    "k": 0,
+    "u0": 0.4214,
+    "u1": 0.6742
+   },
+   {
+    "id": "0141404ED3904S_part6",
+    "k": 13,
+    "u0": 0.6742,
+    "u1": 0.8317
+   },
+   {
+    "id": "0141404ED3904S_part5",
+    "k": 0,
+    "u0": 0.8317,
+    "u1": 1.0
+   }
+  ],
+  "z0": 131.0,
+  "z1": 143.86,
+  "quelle": "https://www.mapillary.com/app/?pKey=469335534401060",
+  "fotograf": "multimaze",
+  "aufnahme": 1500985749148,
+  "lizenz": "CC BY-SA 4.0"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 21 (Balustrade)",
+  "tex": "facades/f002.jpg",
+  "edges": [
+   {
+    "id": "0141701ED3904S_part1",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 1.0
+   }
+  ],
+  "z0": 129.0,
+  "z1": 139.0,
+  "quelle": "https://www.mapillary.com/app/?pKey=311910987113982",
+  "fotograf": "multimaze",
+  "aufnahme": 1500985752972,
+  "lizenz": "CC BY-SA 4.0"
+ }
+]

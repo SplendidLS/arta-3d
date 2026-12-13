@@ -38,7 +38,7 @@
 <div id="attr"></div>
 <div id="start"><div class="box">
   <h1>Artà 3D</h1>
-  <div>Echter Stadtplan, echte Gebäudeumrisse, Höhen und Dachformen aus LiDAR, echtes Gelände. Die Fassaden sind im Stil der Altstadt nachempfunden, noch nicht die echten Fassaden der einzelnen Häuser.</div>
+  <div>Echter Stadtplan, echte Gebäudeumrisse, Höhen und Dachformen aus LiDAR, echtes Gelände. Die Fassaden sind im Stil der Altstadt nachempfunden. Am Rathausplatz zeigen drei Häuser bereits ihre echte Fassade aus Fotos.</div>
   <div style="margin-top:8px">Maus: umsehen · W A S D: gehen · Umschalt: schneller · Leertaste: springen · F: Fliegen an/aus · 1 bis 6: Orte · Esc: Pause</div>
   <div class="places" id="places"></div>
   <button id="go">Losgehen</button>
@@ -60,8 +60,14 @@ async function findBase() {
 const [BASE, META] = await findBase();
 const TILE = META.tile, NX = META.tiles[0], NY = META.tiles[1];
 let BINFO = {};
+// Fassaden aus Fotos (Mapillary, CC BY-SA 4.0): Schlüssel "Gebäudeteil:Kante"
+const PHOTO = new Map(), PHOTO_LIST = [];
+try {
+  const r = await fetch(BASE + "facades.json");
+  if (r.ok) for (const f of await r.json()) { PHOTO_LIST.push(f); for (const e of f.edges) PHOTO.set(e.id + ":" + e.k, { f, u0: e.u0, u1: e.u1 }); }
+} catch (e) {}
 fetch(BASE + "buildings.json").then(r => r.json()).then(j => BINFO = j).catch(() => {});
-document.getElementById("attr").innerHTML = META.attribution.join("<br>");
+document.getElementById("attr").innerHTML = META.attribution.concat(["Fassadenfotos: Mapillary-Fotografen, CC BY-SA 4.0 (Liste in QUELLEN.md)"]).join("<br>");
 
 // ---------------------------------------------------------------- Szene
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -225,6 +231,50 @@ matFacade.onBeforeCompile = sh => {
       "diffuseColor *= sampledDiffuseColor;");
 };
 const matRoof = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+const photoMats = new Map(), texLoader = new THREE.TextureLoader();
+function photoMat(tex) {
+  if (!photoMats.has(tex)) {
+    const t = texLoader.load(BASE + tex); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    photoMats.set(tex, new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide }));
+  }
+  return photoMats.get(tex);
+}
+// Pflaster der Plätze: Kiesel mit hellen Steinbändern und achtzackigen Sternen (wie auf den Plätzen in Artà)
+const paveCanvas = document.createElement("canvas"); paveCanvas.width = paveCanvas.height = 512;
+(function drawPave() {
+  const g = paveCanvas.getContext("2d"); let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = "#9c917f"; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 5200; k++) {
+    const c = 110 + rnd() * 70; g.fillStyle = `rgb(${c + 12},${c + 4},${c - 12})`;
+    g.beginPath(); g.ellipse(rnd() * 512, rnd() * 512, 2 + rnd() * 4, 2 + rnd() * 3, rnd() * 3, 0, 7); g.fill();
+  }
+  g.strokeStyle = "#e2dccd"; g.lineWidth = 9; g.strokeRect(0, 0, 512, 512);
+  g.lineWidth = 7; g.beginPath();
+  for (let k = 0; k < 16; k++) { // achtzackiger Stern
+    const a = k * Math.PI / 8 - Math.PI / 2, r = k % 2 ? 70 : 150;
+    const x = 256 + Math.cos(a) * r, y = 256 + Math.sin(a) * r; k ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+  g.closePath(); g.stroke();
+})();
+const paveTex = new THREE.CanvasTexture(paveCanvas);
+paveTex.wrapS = paveTex.wrapT = THREE.RepeatWrapping; paveTex.colorSpace = THREE.SRGBColorSpace; paveTex.anisotropy = 8;
+const matPave = new THREE.MeshLambertMaterial({ map: paveTex, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+function buildPlazas(d) {
+  const pos = [], uv = [];
+  for (const pz of d.plazas || []) {
+    const ring = pz.ring.slice(0, -1), contour = ring.map(p => new THREE.Vector2(p[0], p[1]));
+    let tris = []; try { tris = THREE.ShapeUtils.triangulateShape(contour, []); } catch (e) {}
+    for (const t of tris) for (const vi of [t[0], t[2], t[1]]) {
+      const [x, y] = ring[vi], h = (heightAt(x, y) ?? sampleOwn(d, x, y)) + 0.16;
+      pos.push(x, h, -y); uv.push(x / 5, y / 5);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, matPave);
+}
 
 const GROUND_H = 3.4, UPPER_H = 3.1, BAY = 3.6;
 function roofZ(b, x, y) {
@@ -248,6 +298,13 @@ function buildBuildings(d) {
   const F = { pos: [], uv: [], cell: [], faceB: [] };
   const Rf = { pos: [], col: [], faceB: [] };
   const rings = [];
+  const P = new Map(); // Textur -> {pos, uv, faceB}
+  const photoQuad = (tex, bi, p, uv) => {
+    if (!P.has(tex)) P.set(tex, { pos: [], uv: [], faceB: [] });
+    const A = P.get(tex);
+    for (const k of [0, 1, 2, 0, 2, 3]) { A.pos.push(p[k][0], p[k][1], -p[k][2]); A.uv.push(uv[k][0], uv[k][1]); }
+    A.faceB.push(bi, bi);
+  };
   const roofTile = new THREE.Color(0xb3603f), roofFlat = new THREE.Color(0xd2c8b6), c = new THREE.Color();
   const quad = (bi, p, uv, cr) => { // p: 4 Punkte [x,z,y] gegen den Uhrzeigersinn, uv: 4 [u,v]
     for (const k of [0, 1, 2, 0, 2, 3]) {
@@ -277,6 +334,21 @@ function buildBuildings(d) {
             if (da * de < 0) { const t = da / (da - de), m = [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t]; segs = [[a, m], [m, e]]; }
           }
           const L0 = Math.hypot(ring[k + 1][0] - ring[k][0], ring[k + 1][1] - ring[k][1]);
+          const ph = ri === 0 ? PHOTO.get(b.id + ":" + k) : null;
+          if (ph) { // echte Fassade aus Foto
+            const { f, u0: pu0, u1: pu1 } = ph, H = f.z1 - f.z0;
+            for (const [[x1, y1], [x2, y2]] of segs) {
+              const ta = Math.hypot(x1 - ring[k][0], y1 - ring[k][1]) / L0, tb = Math.hypot(x2 - ring[k][0], y2 - ring[k][1]) / L0;
+              const ua = pu0 + (pu1 - pu0) * ta, ub = pu0 + (pu1 - pu0) * tb;
+              const ea = Math.min(roofZ(b, x1, y1), eave), eb = Math.min(roofZ(b, x2, y2), eave);
+              photoQuad(f.tex, bi, [[x1, b.base, y1], [x2, b.base, y2], [x2, eb, y2], [x1, ea, y1]],
+                [[ua, (b.base - f.z0) / H], [ub, (b.base - f.z0) / H], [ub, (eb - f.z0) / H], [ua, (ea - f.z0) / H]]);
+              const t1 = roofZ(b, x1, y1), t2 = roofZ(b, x2, y2);
+              if (t1 > eave + 0.05 || t2 > eave + 0.05)
+                quad(bi, [[x1, eave, y1], [x2, eave, y2], [x2, t2, y2], [x1, t1, y1]], [[0, 0], [1, 0], [1, (t2 - eave) / UPPER_H], [0, (t1 - eave) / UPPER_H]], cellRect(style, KIND.plain));
+            }
+            continue;
+          }
           const nb = Math.max(1, Math.round(L0 / BAY));
           let u0 = 0;
           for (const [[x1, y1], [x2, y2]] of segs) {
@@ -331,7 +403,16 @@ function buildBuildings(d) {
   gr.setAttribute("color", new THREE.Float32BufferAttribute(Rf.col, 3));
   gr.computeVertexNormals();
   const mr = new THREE.Mesh(gr, matRoof); mr.userData = { faceB: Rf.faceB, tile: d };
-  return [[mf, mr], rings];
+  const meshes = [mf, mr];
+  for (const [tex, A] of P) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(A.pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(A.uv, 2));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, photoMat(tex)); m.userData = { faceB: A.faceB, tile: d, photo: tex };
+    meshes.push(m);
+  }
+  return [meshes, rings];
 }
 
 const STREETC = { primary: 0x6f6f6f, secondary: 0x6f6f6f, tertiary: 0x777370, unclassified: 0x807b74, residential: 0x86807a,
@@ -396,6 +477,7 @@ async function loadTile(i, j) {
     group.add(buildTerrain(d));
     const [bms, rings] = buildBuildings(d); bms.forEach(m => group.add(m));
     const [sm, walls] = buildStreets(d); group.add(sm);
+    if (d.plazas) group.add(buildPlazas(d));
     Object.assign(tiles.get(key), { rings, walls, bmesh: bms });
     scene.add(group);
   } catch (e) { console.warn("Kachel", key, e); }
@@ -560,7 +642,9 @@ function updateHud() {
     infoEl.innerHTML = `${addr ? "<b>" + addr + "</b><br>" : ""}${b.floors} Geschoss${b.floors > 1 ? "e" : ""} über Grund` +
       `<br>Höhe ${hgt.toFixed(0)} m (${b.src === "LiDAR" ? "gemessen" : "geschätzt"})${b.roof ? ", Satteldach" : ""}` +
       `${inf.year ? "<br>Baujahr " + inf.year : ""}${inf.use ? "<br>" + (USE[inf.use] || inf.use) : ""}` +
-      `<br><span style="opacity:.7">Kataster ${b.ref}</span>`;
+      `<br><span style="opacity:.7">Kataster ${b.ref}</span>` +
+      (m.userData.photo ? (() => { const f = PHOTO_LIST.find(q => q.tex === m.userData.photo);
+        return f ? `<br><span style="opacity:.85">Fassade: Foto von ${esc(f.fotograf)} (${new Date(f.aufnahme).getFullYear()}), Mapillary, CC BY-SA 4.0</span>` : ""; })() : "");
     infoEl.style.display = "block";
   } else infoEl.style.display = "none";
   loadEl.textContent = loadingSet.size ? "lädt …" : "";
