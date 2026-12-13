@@ -15,6 +15,6 @@ Steuerung: Maus umsehen, W A S D gehen, Umschalt schneller, Leertaste springen, 
 
 - Kartendaten © OpenStreetMap-Mitwirkende, ODbL 1.0
 - Gebäude: aus Daten der Dirección General del Catastro umgewandelt (keine amtliche Katasterkartografie)
-- Gelände: MDT05 CC-BY 4.0 ign.es
+- Gelände und Höhen: MDT05, MDSn CC-BY 4.0 ign.es
 
-Gebäudehöhen sind vorerst aus der Geschosszahl geschätzt.
+Gebäudehöhen und Dachformen aus LiDAR (IGN), wo vorhanden. Fassaden sind im Stil der Altstadt nachempfunden, noch nicht die echten Fassaden der einzelnen Häuser.
