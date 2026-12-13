@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Artà 3D</title>
+<meta name="claude:search" content="Begehbares 3D-Modell einer Kleinstadt in Ich-Perspektive mit echtem Straßenplan, Gebäudeumrissen, Geschosszahlen und Gelände. Man läuft mit Maus und Tastatur oder Touch durch die Gassen, sieht Straßennamen und Adressen der angeschauten Häuser und kann zu Sehenswürdigkeiten springen. Schlichtes Graumodell in Sandsteintönen, ähnlich einem frühen Open-World-Prototyp.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3f2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { display: block; touch-action: none; }
+  #hud { position: fixed; left: 12px; top: 12px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); font-size: 14px; line-height: 1.45; pointer-events: none; max-width: 60vw; }
+  #hud .street { font-size: 20px; font-weight: 600; }
+  #hud .small { opacity: .85; font-size: 12px; }
+  #info { position: fixed; right: 12px; top: 12px; background: rgba(20,24,28,.72); color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.45; max-width: 300px; display: none; }
+  #info b { font-weight: 600; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: none; }
+  #cross:before, #cross:after { content: ""; position: absolute; background: rgba(255,255,255,.9); box-shadow: 0 0 2px rgba(0,0,0,.6); }
+  #cross:before { left: 6px; top: 0; width: 2px; height: 14px; }
+  #cross:after { top: 6px; left: 0; height: 2px; width: 14px; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15,20,25,.55); color: #fff; z-index: 5; }
+  #start .box { background: rgba(20,24,28,.9); padding: 22px 26px; border-radius: 12px; max-width: 460px; line-height: 1.55; font-size: 14px; }
+  #start h1 { margin: 0 0 8px; font-size: 22px; }
+  #start button { margin-top: 12px; font-size: 16px; padding: 10px 18px; border: 0; border-radius: 8px; background: #d9822b; color: #fff; cursor: pointer; }
+  #start .places { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  #start .places button { margin: 0; font-size: 13px; padding: 6px 10px; background: #3b4651; }
+  #attr { position: fixed; right: 8px; bottom: 6px; color: #fff; font-size: 11px; text-shadow: 0 1px 2px rgba(0,0,0,.8); pointer-events: none; text-align: right; }
+  #joy { position: fixed; left: 24px; bottom: 24px; width: 120px; height: 120px; border-radius: 60px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.4); display: none; touch-action: none; }
+  #joy i { position: absolute; left: 40px; top: 40px; width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,.7); }
+  #loading { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); color: #fff; font-size: 12px; text-shadow: 0 1px 2px #000; }
+</style>
+</head>
+<body>
+<div id="hud"><div class="street" id="street">&nbsp;</div><div class="small" id="pos"></div></div>
+<div id="info"></div>
+<div id="cross"></div>
+<div id="joy"><i></i></div>
+<div id="loading"></div>
+<div id="attr"></div>
+<div id="start"><div class="box">
+  <h1>Artà 3D</h1>
+  <div>Echter Stadtplan, echte Gebäudeumrisse und Geschosszahlen, echtes Gelände. Fassaden folgen später.</div>
+  <div style="margin-top:8px">Maus: umsehen · W A S D: gehen · Umschalt: schneller · Leertaste: springen · F: Fliegen an/aus · 1 bis 6: Orte · Esc: Pause</div>
+  <div class="places" id="places"></div>
+  <button id="go">Losgehen</button>
+</div></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+// ---------------------------------------------------------------- Daten
+async function findBase() {
+  for (const b of ["model/", "../../model/"]) {
+    try { const r = await fetch(b + "meta.json"); if (r.ok) return [b, await r.json()]; } catch (e) {}
+  }
+  throw new Error("Modell nicht gefunden");
+}
+const [BASE, META] = await findBase();
+const TILE = META.tile, NX = META.tiles[0], NY = META.tiles[1];
+let BINFO = {};
+fetch(BASE + "buildings.json").then(r => r.json()).then(j => BINFO = j).catch(() => {});
+document.getElementById("attr").innerHTML = META.attribution.join("<br>");
+
+// ---------------------------------------------------------------- Szene
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = false;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const SKY = new THREE.Color(0xbcd8ec);
+scene.background = SKY;
+scene.fog = new THREE.Fog(SKY, 150, 520);
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 1200);
+camera.rotation.order = "YXZ";
+
+scene.add(new THREE.HemisphereLight(0xeef5ff, 0xc9b894, 2.4));
+const sun = new THREE.DirectionalLight(0xfff1d6, 1.6);
+sun.position.set(-0.55, 0.75, 0.35).multiplyScalar(100);
+scene.add(sun);
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// model (x Ost, y Nord, z Höhe) -> three (X, Y=Höhe, Z=-y)
+const matTerrain = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+const matBuild = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+const matStreet = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
+
+// ---------------------------------------------------------------- Kacheln
+const tiles = new Map(); // key -> {data, group, rings, meshes}
+const loadingSet = new Set();
+
+function heightAt(x, y) {
+  const i = Math.floor(x / TILE), j = Math.floor(y / TILE);
+  const t = tiles.get(i + "_" + j);
+  if (!t) return null;
+  const T = t.data.terrain, n = T.n, s = T.step;
+  const lx = (x - t.data.origin[0]) / s, ly = (y - t.data.origin[1]) / s;
+  const c = Math.min(n - 2, Math.max(0, Math.floor(lx))), r = Math.min(n - 2, Math.max(0, Math.floor(ly)));
+  const fx = lx - c, fy = ly - r, h = T.h;
+  const a = h[r * n + c] * (1 - fx) + h[r * n + c + 1] * fx;
+  const b = h[(r + 1) * n + c] * (1 - fx) + h[(r + 1) * n + c + 1] * fx;
+  return a * (1 - fy) + b * fy;
+}
+
+function buildTerrain(d) {
+  const T = d.terrain, n = T.n, s = T.step, [ox, oy] = d.origin;
+  const pos = new Float32Array(n * n * 3), col = new Float32Array(n * n * 3);
+  const c1 = new THREE.Color(0xc7b892), c2 = new THREE.Color(0xa3a272), tmp = new THREE.Color();
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const k = r * n + c, x = ox + c * s, y = oy + r * s;
+    pos.set([x, T.h[k], -y], k * 3);
+    tmp.copy(c1).lerp(c2, 0.35 + 0.4 * hash((x | 0) + ":" + (y | 0)) * 0.5);
+    col.set([tmp.r, tmp.g, tmp.b], k * 3);
+  }
+  const idx = [];
+  for (let r = 0; r < n - 1; r++) for (let c = 0; c < n - 1; c++) {
+    const a = r * n + c, b = a + 1, e = a + n, f = e + 1;
+    idx.push(a, e, b, b, e, f);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, matTerrain);
+}
+
+const WALLC = [0xe2d3b4, 0xd8c39c, 0xcdb48a, 0xe7dcc4, 0xd2b98f, 0xc9a97a, 0xeee4d0];
+function buildBuildings(d) {
+  const pos = [], col = [], faceB = [];
+  const tmp = new THREE.Color(), roof = new THREE.Color(0xb5654a), roofFlat = new THREE.Color(0xcfc6b8);
+  const rings = [];
+  d.buildings.forEach((b, bi) => {
+    const hv = hash(b.ref);
+    const wc = new THREE.Color(WALLC[Math.floor(hv * WALLC.length) % WALLC.length]);
+    for (const poly of b.polys) {
+      const ext = poly[0];
+      let minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9;
+      for (const [x, y] of ext) { minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y); }
+      rings.push({ ring: ext, minx, miny, maxx, maxy });
+      // Wände
+      for (const ring of poly) {
+        for (let k = 0; k < ring.length - 1; k++) {
+          const [x1, y1] = ring[k], [x2, y2] = ring[k + 1];
+          const sh = 0.82 + 0.18 * Math.abs(Math.sin(Math.atan2(y2 - y1, x2 - x1) + 0.6));
+          tmp.copy(wc).multiplyScalar(sh);
+          const q = [[x1, b.base, y1], [x2, b.base, y2], [x2, b.top, y2], [x1, b.base, y1], [x2, b.top, y2], [x1, b.top, y1]];
+          for (const [x, z, y] of q) { pos.push(x, z, -y); col.push(tmp.r, tmp.g, tmp.b); }
+          faceB.push(bi, bi);
+        }
+      }
+      // Dach (flach, mit Innenhöfen)
+      const contour = ext.slice(0, -1).map(p => new THREE.Vector2(p[0], p[1]));
+      const holes = poly.slice(1).map(h => h.slice(0, -1).map(p => new THREE.Vector2(p[0], p[1])));
+      let tris = [];
+      try { tris = THREE.ShapeUtils.triangulateShape(contour, holes); } catch (e) {}
+      const all = contour.concat(...holes);
+      const rc = hv > 0.45 ? roof : roofFlat;
+      for (const t of tris) {
+        for (const vi of [t[0], t[2], t[1]]) { const v = all[vi]; pos.push(v.x, b.top, -v.y); col.push(rc.r, rc.g, rc.b); }
+        faceB.push(bi);
+      }
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, matBuild);
+  m.userData.faceB = faceB; m.userData.tile = d;
+  return [m, rings];
+}
+
+const STREETC = { primary: 0x6f6f6f, secondary: 0x6f6f6f, tertiary: 0x777370, unclassified: 0x807b74, residential: 0x86807a,
+  living_street: 0xa89f8e, pedestrian: 0xb5ab95, service: 0x8a847c, track: 0xa89474, footway: 0xbfb49b, path: 0xa99872,
+  steps: 0xcfc4ac, cycleway: 0x8b8b8b };
+function buildStreets(d) {
+  const pos = [], col = [], walls = [];
+  const c = new THREE.Color();
+  const H = (x, y) => heightAt(x, y) ?? sampleOwn(d, x, y);
+  for (const s of d.streets) {
+    const isWall = s.type.startsWith("wall:");
+    c.set(isWall ? (s.type === "wall:city_wall" ? 0xb9a27c : 0xa8977a) : (STREETC[s.type] ?? 0x888888));
+    // dichter abtasten, damit das Band dem Gelände folgt
+    const pts = [];
+    for (let k = 0; k < s.pts.length - 1; k++) {
+      const [x1, y1] = s.pts[k], [x2, y2] = s.pts[k + 1];
+      const L = Math.hypot(x2 - x1, y2 - y1), m = Math.max(1, Math.ceil(L / 3));
+      for (let q = 0; q < m; q++) pts.push([x1 + (x2 - x1) * q / m, y1 + (y2 - y1) * q / m]);
+    }
+    pts.push(s.pts[s.pts.length - 1]);
+    const hw = s.w / 2;
+    for (let k = 0; k < pts.length - 1; k++) {
+      const [x1, y1] = pts[k], [x2, y2] = pts[k + 1];
+      const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * hw, ny = (x2 - x1) / L * hw;
+      const h1 = H(x1, y1), h2 = H(x2, y2);
+      if (isWall) {
+        const t1 = h1 + s.h, t2 = h2 + s.h;
+        const q = [[x1, h1 - 0.3, y1], [x2, h2 - 0.3, y2], [x2, t2, y2], [x1, h1 - 0.3, y1], [x2, t2, y2], [x1, t1, y1]];
+        for (const [x, z, y] of q) { pos.push(x, z, -y); col.push(c.r * 0.9, c.g * 0.9, c.b * 0.9); }
+        walls.push([x1, y1, x2, y2]);
+      } else {
+        const o = 0.12;
+        const q = [[x1 + nx, h1 + o, y1 + ny], [x1 - nx, h1 + o, y1 - ny], [x2 + nx, h2 + o, y2 + ny],
+                   [x1 - nx, h1 + o, y1 - ny], [x2 - nx, h2 + o, y2 - ny], [x2 + nx, h2 + o, y2 + ny]];
+        for (const [x, z, y] of q) { pos.push(x, z, -y); col.push(c.r, c.g, c.b); }
+      }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, matStreet);
+  m.material.side = THREE.DoubleSide;
+  return [m, walls];
+}
+function sampleOwn(d, x, y) {
+  const T = d.terrain, n = T.n, s = T.step;
+  const c = Math.min(n - 1, Math.max(0, Math.round((x - d.origin[0]) / s)));
+  const r = Math.min(n - 1, Math.max(0, Math.round((y - d.origin[1]) / s)));
+  return T.h[r * n + c];
+}
+
+async function loadTile(i, j) {
+  const key = i + "_" + j;
+  if (tiles.has(key) || loadingSet.has(key)) return;
+  loadingSet.add(key);
+  try {
+    const d = await (await fetch(BASE + "tiles/" + key + ".json")).json();
+    const group = new THREE.Group();
+    tiles.set(key, { data: d, group, rings: [], walls: [] });
+    group.add(buildTerrain(d));
+    const [bm, rings] = buildBuildings(d); group.add(bm);
+    const [sm, walls] = buildStreets(d); group.add(sm);
+    Object.assign(tiles.get(key), { rings, walls, bmesh: bm });
+    scene.add(group);
+  } catch (e) { console.warn("Kachel", key, e); }
+  loadingSet.delete(key);
+}
+function unloadTile(key) {
+  const t = tiles.get(key); if (!t) return;
+  scene.remove(t.group);
+  t.group.traverse(o => o.geometry && o.geometry.dispose());
+  tiles.delete(key);
+}
+const LOAD_R = 2, KEEP_R = 3;
+let lastTileKey = "";
+function stream(x, y) {
+  const ci = Math.floor(x / TILE), cj = Math.floor(y / TILE), key = ci + "_" + cj;
+  if (key === lastTileKey && loadingSet.size === 0) return;
+  lastTileKey = key;
+  const want = [];
+  for (let di = -LOAD_R; di <= LOAD_R; di++) for (let dj = -LOAD_R; dj <= LOAD_R; dj++) {
+    const i = ci + di, j = cj + dj;
+    if (i >= 0 && j >= 0 && i < NX && j < NY) want.push([di * di + dj * dj, i, j]);
+  }
+  want.sort((a, b) => a[0] - b[0]).forEach(([, i, j]) => loadTile(i, j));
+  for (const k of [...tiles.keys()]) {
+    const [i, j] = k.split("_").map(Number);
+    if (Math.abs(i - ci) > KEEP_R || Math.abs(j - cj) > KEEP_R) unloadTile(k);
+  }
+}
+
+// ---------------------------------------------------------------- Kollision
+function inRing(x, y, r) {
+  let ins = false;
+  for (let a = 0, b = r.length - 1; a < r.length; b = a++) {
+    const [xa, ya] = r[a], [xb, yb] = r[b];
+    if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) ins = !ins;
+  }
+  return ins;
+}
+function segDist(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / L));
+  return Math.hypot(px - x1 - t * dx, py - y1 - t * dy);
+}
+const RAD = 0.35;
+function blocked(x, y) {
+  const i = Math.floor(x / TILE), j = Math.floor(y / TILE);
+  for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
+    const t = tiles.get((i + di) + "_" + (j + dj)); if (!t) continue;
+    for (const r of t.rings) {
+      if (x < r.minx - RAD || x > r.maxx + RAD || y < r.miny - RAD || y > r.maxy + RAD) continue;
+      if (inRing(x, y, r.ring)) return true;
+      for (let k = 0; k < r.ring.length - 1; k++)
+        if (segDist(x, y, r.ring[k][0], r.ring[k][1], r.ring[k + 1][0], r.ring[k + 1][1]) < RAD) return true;
+    }
+    for (const w of t.walls) if (segDist(x, y, w[0], w[1], w[2], w[3]) < RAD + 0.3) return true;
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------- Steuerung
+const P = { x: META.start[0], y: META.start[1], z: 0, vz: 0, yaw: Math.PI * 0.75, pitch: -0.05, fly: false, ground: false };
+const keys = {};
+addEventListener("keydown", e => {
+  keys[e.code] = true;
+  if (e.code === "KeyF") { P.fly = !P.fly; P.vz = 0; }
+  const n = parseInt(e.key); if (n >= 1 && n <= placeNames.length) teleport(placeNames[n - 1]);
+});
+addEventListener("keyup", e => keys[e.code] = false);
+let locked = false;
+const startEl = document.getElementById("start");
+const touch = matchMedia("(pointer: coarse)").matches;
+document.getElementById("go").onclick = () => {
+  startEl.style.display = "none";
+  if (touch) document.getElementById("joy").style.display = "block";
+  else renderer.domElement.requestPointerLock();
+};
+document.addEventListener("pointerlockchange", () => {
+  locked = document.pointerLockElement === renderer.domElement;
+  if (!locked && !touch) startEl.style.display = "flex";
+});
+addEventListener("mousemove", e => {
+  if (!locked) return;
+  P.yaw -= e.movementX * 0.0022;
+  P.pitch = Math.max(-1.5, Math.min(1.5, P.pitch - e.movementY * 0.0022));
+});
+// Touch: links Joystick, rechts umsehen
+const joy = document.getElementById("joy"), knob = joy.querySelector("i");
+const J = { id: null, x: 0, y: 0 }, LOOK = { id: null, x: 0, y: 0 };
+renderer.domElement.addEventListener("touchstart", e => {
+  for (const t of e.changedTouches) if (LOOK.id === null) { LOOK.id = t.identifier; LOOK.x = t.clientX; LOOK.y = t.clientY; }
+}, { passive: true });
+renderer.domElement.addEventListener("touchmove", e => {
+  for (const t of e.changedTouches) if (t.identifier === LOOK.id) {
+    P.yaw -= (t.clientX - LOOK.x) * 0.005; P.pitch = Math.max(-1.5, Math.min(1.5, P.pitch - (t.clientY - LOOK.y) * 0.005));
+    LOOK.x = t.clientX; LOOK.y = t.clientY;
+  }
+}, { passive: true });
+renderer.domElement.addEventListener("touchend", e => { for (const t of e.changedTouches) if (t.identifier === LOOK.id) LOOK.id = null; });
+joy.addEventListener("touchstart", e => { e.preventDefault(); J.id = e.changedTouches[0].identifier; }, { passive: false });
+joy.addEventListener("touchmove", e => {
+  e.preventDefault();
+  for (const t of e.changedTouches) if (t.identifier === J.id) {
+    const r = joy.getBoundingClientRect();
+    let dx = (t.clientX - r.left - 60) / 50, dy = (t.clientY - r.top - 60) / 50;
+    const L = Math.hypot(dx, dy); if (L > 1) { dx /= L; dy /= L; }
+    J.x = dx; J.y = dy; knob.style.transform = `translate(${dx * 40}px,${dy * 40}px)`;
+  }
+}, { passive: false });
+joy.addEventListener("touchend", () => { J.id = null; J.x = J.y = 0; knob.style.transform = ""; });
+
+// Orte
+const placeNames = Object.keys(META.landmarks || {});
+function teleport(name) {
+  const [x, y] = META.landmarks[name];
+  // freien Punkt in der Nähe suchen
+  for (let r = 0; r < 60; r += 2) for (let a = 0; a < 6.28; a += 0.4) {
+    const tx = x + Math.cos(a) * r, ty = y + Math.sin(a) * r;
+    if (!blocked(tx, ty)) { P.x = tx; P.y = ty; P.z = 0; P.vz = 0; return; }
+  }
+  P.x = x; P.y = y;
+}
+const placesEl = document.getElementById("places");
+placeNames.forEach((n, k) => {
+  const b = document.createElement("button"); b.textContent = (k + 1) + " " + n;
+  b.onclick = () => { teleport(n); P.z = 0; };
+  placesEl.appendChild(b);
+});
+
+// ---------------------------------------------------------------- HUD
+const streetEl = document.getElementById("street"), posEl = document.getElementById("pos"), infoEl = document.getElementById("info"), loadEl = document.getElementById("loading");
+const USE = { "1_residential": "Wohnen", "2_agriculture": "Landwirtschaft", "3_industrial": "Gewerbe/Lager", "4_1_office": "Büro", "4_2_retail": "Handel", "4_3_publicServices": "Öffentlich" };
+function nearestStreet(x, y) {
+  let best = null, bd = 14;
+  const i = Math.floor(x / TILE), j = Math.floor(y / TILE);
+  for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
+    const t = tiles.get((i + di) + "_" + (j + dj)); if (!t) continue;
+    for (const s of t.data.streets) {
+      if (!s.name || s.type.startsWith("wall:")) continue;
+      for (let k = 0; k < s.pts.length - 1; k++) {
+        const d = segDist(x, y, s.pts[k][0], s.pts[k][1], s.pts[k + 1][0], s.pts[k + 1][1]);
+        if (d < bd) { bd = d; best = s.name; }
+      }
+    }
+  }
+  return best;
+}
+const ray = new THREE.Raycaster(); ray.far = 60;
+let hudT = 0;
+function updateHud() {
+  const s = nearestStreet(P.x, P.y);
+  streetEl.textContent = s || " ";
+  posEl.textContent = `Höhe ${P.z.toFixed(0)} m · ${P.fly ? "Fliegen" : "Gehen"} · ${tiles.size} Kacheln geladen`;
+  ray.setFromCamera(new THREE.Vector2(0, 0), camera);
+  const meshes = [...tiles.values()].map(t => t.bmesh).filter(Boolean);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  if (hit) {
+    const m = hit.object, b = m.userData.tile.buildings[m.userData.faceB[hit.faceIndex]];
+    const inf = BINFO[b.ref] || {};
+    const addr = (inf.addresses || []).slice(0, 3).join("<br>");
+    infoEl.innerHTML = `${addr ? "<b>" + addr + "</b><br>" : ""}${b.floors} Geschoss${b.floors > 1 ? "e" : ""} über Grund` +
+      `${inf.year ? "<br>Baujahr " + inf.year : ""}${inf.use ? "<br>" + (USE[inf.use] || inf.use) : ""}` +
+      `<br><span style="opacity:.7">Kataster ${b.ref}</span>`;
+    infoEl.style.display = "block";
+  } else infoEl.style.display = "none";
+  loadEl.textContent = loadingSet.size ? "lädt …" : "";
+}
+
+// ---------------------------------------------------------------- Schleife
+const EYE = 1.7, G = 18;
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const run = keys.ShiftLeft || keys.ShiftRight;
+  const speed = P.fly ? (run ? 60 : 20) : (run ? 7 : 3.2);
+  let f = 0, s = 0;
+  if (keys.KeyW || keys.ArrowUp) f += 1; if (keys.KeyS || keys.ArrowDown) f -= 1;
+  if (keys.KeyD || keys.ArrowRight) s += 1; if (keys.KeyA || keys.ArrowLeft) s -= 1;
+  f -= J.y; s += J.x;
+  const L = Math.hypot(f, s); if (L > 1) { f /= L; s /= L; }
+  // yaw 0 = Blick nach Norden (-Z); Modell: x Ost, y Nord
+  const fx = -Math.sin(P.yaw), fy = Math.cos(P.yaw), rx = Math.cos(P.yaw), ry = Math.sin(P.yaw);
+  const dx = (fx * f + rx * s) * speed * dt, dy = (fy * f + ry * s) * speed * dt;
+  if (P.fly) { P.x += dx; P.y += dy; }
+  else {
+    if (!blocked(P.x + dx, P.y + dy)) { P.x += dx; P.y += dy; }
+    else if (!blocked(P.x + dx, P.y)) P.x += dx;
+    else if (!blocked(P.x, P.y + dy)) P.y += dy;
+  }
+  stream(P.x, P.y);
+  const gh = heightAt(P.x, P.y);
+  if (gh !== null) {
+    if (P.fly) {
+      if (keys.Space) P.z += speed * dt; if (keys.KeyC || keys.ControlLeft) P.z -= speed * dt;
+      P.z = Math.max(P.z, gh + EYE);
+    } else {
+      if (P.z === 0) P.z = gh + EYE;
+      P.vz -= G * dt; P.z += P.vz * dt;
+      if (P.z <= gh + EYE) { P.z = gh + EYE; P.vz = 0; P.ground = true; } else P.ground = false;
+      if (keys.Space && P.ground) P.vz = 5.5;
+    }
+  }
+  camera.position.set(P.x, P.z, -P.y);
+  camera.rotation.set(P.pitch, P.yaw, 0);
+  if (now - hudT > 150) { hudT = now; updateHud(); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.ARTA = { P, blocked, teleport, heightAt, tiles };
+stream(P.x, P.y);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
