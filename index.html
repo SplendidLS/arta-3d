@@ -38,8 +38,8 @@
 <div id="attr"></div>
 <div id="start"><div class="box">
   <h1>Artà 3D</h1>
-  <div>Echter Stadtplan, echte Gebäudeumrisse, Höhen und Dachformen aus LiDAR, echtes Gelände. Die Fassaden sind im Stil der Altstadt nachempfunden. Am Rathausplatz zeigen drei Häuser bereits ihre echte Fassade aus Fotos.</div>
-  <div style="margin-top:8px">Maus: umsehen · W A S D: gehen · Umschalt: schneller · Leertaste: springen · F: Fliegen an/aus · 1 bis 6: Orte · Esc: Pause</div>
+  <div>Echter Stadtplan, echte Gebäudeumrisse, Höhen und Dachformen aus LiDAR, echtes Gelände. Die Fassaden sind im Stil der Altstadt nachempfunden. Am Rathausplatz sind drei Häuser nach Fotos nachgebaut, mit Taste P siehst Du stattdessen die Fotos.</div>
+  <div style="margin-top:8px">Maus: umsehen · W A S D: gehen · Umschalt: schneller · Leertaste: springen · F: Fliegen an/aus · P: Fassaden Foto/Nachbau · 1 bis 6: Orte · Esc: Pause</div>
   <div class="places" id="places"></div>
   <button id="go">Losgehen</button>
 </div></div>
@@ -277,6 +277,154 @@ function buildPlazas(d) {
   return new THREE.Mesh(g, matPave);
 }
 
+// ---------------------------------------------------------------- Nachgebaute Fassaden (aus Fotos vermessen)
+// Jede Fassade ist eine Liste von Elementen in Metern (x längs der Fassade, y über Gehweg). Der Viewer baut daraus
+// eine Wand mit echten Öffnungen, Laibungen, Rahmen, Läden, Simsen, Balkonen und Gesimsen.
+const PARAM = new Map(); // "Gebäudeteil:Kante" -> {f, e}
+let FACADE_MODE = "nachbau"; // "nachbau" | "foto"
+try {
+  const r = await fetch(BASE + "facades_param.json" + VQ);
+  if (r.ok) for (const f of await r.json()) for (const e of f.edges) PARAM.set(e.id + ":" + e.k, { f, e });
+} catch (e) {}
+function noiseCanvas(draw) { const c = document.createElement("canvas"); c.width = c.height = 512; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const texPutz = noiseCanvas(g => {
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = "#f4f4f4"; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 6000; k++) { const v = 200 + rnd() * 55; g.fillStyle = `rgba(${v},${v},${v},.5)`; g.fillRect(rnd() * 512, rnd() * 512, 1 + rnd() * 4, 1 + rnd() * 4); }
+  for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(150,140,120,${rnd() * .08})`; g.beginPath(); g.ellipse(rnd() * 512, rnd() * 512, 20 + rnd() * 70, 10 + rnd() * 40, rnd() * 3, 0, 7); g.fill(); }
+});
+const texBruch = noiseCanvas(g => { // Bruchsteinmauerwerk: unregelmäßige Steine mit hellen Fugen
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = "#e9e4da"; g.fillRect(0, 0, 512, 512);
+  for (let r = 0; r < 9; r++) for (let q = 0; q < 6; q++) {
+    const cx = q * 92 + (r % 2) * 46 + rnd() * 20, cy = r * 60 + rnd() * 14, w = 70 + rnd() * 30, h = 44 + rnd() * 14;
+    const v = 215 + rnd() * 40; g.fillStyle = `rgb(${v},${v - 6},${v - 18})`;
+    g.beginPath(); const n = 6 + Math.floor(rnd() * 3);
+    for (let k = 0; k < n; k++) { const a = k / n * 6.283, rr = 0.85 + rnd() * 0.3; const x = cx + Math.cos(a) * w / 2 * rr, y = cy + Math.sin(a) * h / 2 * rr; k ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.closePath(); g.fill(); g.strokeStyle = "rgba(120,105,85,.45)"; g.lineWidth = 2; g.stroke();
+  }
+});
+const matWallPutz = new THREE.MeshLambertMaterial({ map: texPutz, vertexColors: true, side: THREE.DoubleSide });
+const matWallBruch = new THREE.MeshLambertMaterial({ map: texBruch, vertexColors: true, side: THREE.DoubleSide });
+const matElem = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+
+function paramBuilder(f) {
+  const [ox, oy] = f.o, [dx, dy] = f.dir, [nx, ny] = f.n, z0 = f.z0;
+  const W = { putz: { pos: [], uv: [], col: [] }, bruchstein: { pos: [], uv: [], col: [] } };
+  const E = { pos: [], col: [] };
+  const c = new THREE.Color();
+  const P = (s, y, d) => [ox + dx * s + nx * d, z0 + y, -(oy + dy * s + ny * d)];
+  const tri = (A, a, b, cc, col) => { for (const v of [a, b, cc]) { A.pos.push(...v); A.col.push(col.r, col.g, col.b); } };
+  const quad = (a, b, cc, d, color) => { c.set(color); tri(E, a, b, cc, c); tri(E, a, cc, d, c); };
+  // Quader in Fassadenkoordinaten: s0..s1, y0..y1, d0..d1 (d = vor der Wand)
+  const box = (s0, s1, y0, y1, d0, d1, color, shade = 1) => {
+    const col = new THREE.Color(color).multiplyScalar(shade);
+    const p = (s, y, d) => P(s, y, d);
+    const f4 = (a, b, cc, d, k) => { const cl = col.clone().multiplyScalar(k); tri(E, a, b, cc, cl); tri(E, a, cc, d, cl); };
+    f4(p(s0, y0, d1), p(s1, y0, d1), p(s1, y1, d1), p(s0, y1, d1), 1);      // vorn
+    f4(p(s0, y1, d0), p(s0, y1, d1), p(s1, y1, d1), p(s1, y1, d0), 1.08);   // oben
+    f4(p(s0, y0, d0), p(s1, y0, d0), p(s1, y0, d1), p(s0, y0, d1), 0.7);    // unten
+    f4(p(s0, y0, d0), p(s0, y0, d1), p(s0, y1, d1), p(s0, y1, d0), 0.85);   // links
+    f4(p(s1, y0, d1), p(s1, y0, d0), p(s1, y1, d0), p(s1, y1, d1), 0.85);   // rechts
+  };
+  const REV = 0.24; // Tiefe der Laibung
+  const openings = f.elemente.filter(e => e.typ === "fenster" || e.typ === "tuer" || e.typ === "rolltor");
+  function holePath(e, path) {
+    const { x, y, w, h } = e;
+    if (e.bogen) { const r = w / 2, ys = y + h - r; path.moveTo(x, y); path.lineTo(x + w, y); path.lineTo(x + w, ys); path.absarc(x + r, ys, r, 0, Math.PI, false); path.lineTo(x, y); }
+    else { path.moveTo(x, y); path.lineTo(x + w, y); path.lineTo(x + w, y + h); path.lineTo(x, y + h); path.lineTo(x, y); }
+  }
+  // Wand eines Kantenabschnitts s_a..s_b mit Öffnungen
+  function wall(sa, sb, ybot, ytopA, ytopB, da, db) {
+    const shape = new THREE.Shape();
+    shape.moveTo(sa, ybot); shape.lineTo(sb, ybot); shape.lineTo(sb, ytopB); shape.lineTo(sa, ytopA); shape.lineTo(sa, ybot);
+    for (const e of openings) {
+      if (e.x > sa + 0.02 && e.x + e.w < sb - 0.02 && e.y >= ybot - 0.01 && e.y + e.h < Math.min(ytopA, ytopB) - 0.02) {
+        const hp = new THREE.Path(); holePath(e, hp); shape.holes.push(hp);
+      }
+    }
+    const geo = new THREE.ShapeGeometry(shape, 12);
+    const pos = geo.attributes.position, idx = geo.index.array;
+    const A = W[f.wand.material === "bruchstein" ? "bruchstein" : "putz"];
+    c.set(f.wand.farbe);
+    for (const i of idx) {
+      const s = pos.getX(i), y = pos.getY(i), d = da + (db - da) * ((s - sa) / Math.max(1e-6, sb - sa));
+      A.pos.push(...P(s, y, d)); A.uv.push(s / 2.2, y / 2.2); A.col.push(c.r, c.g, c.b);
+    }
+  }
+  function element(e) {
+    const dk = new THREE.Color(f.wand.farbe).multiplyScalar(0.78).getStyle();
+    if (e.typ === "fenster" || e.typ === "tuer") {
+      const { x, y, w, h } = e, top = e.bogen ? y + h - w / 2 : y + h;
+      // Laibung
+      box(x - 0.02, x, y, top, -REV, 0, dk); box(x + w, x + w + 0.02, y, top, -REV, 0, dk);
+      if (!e.bogen) box(x, x + w, top, top + 0.02, -REV, 0, dk, 0.8);
+      box(x, x + w, y - 0.02, y, -REV, 0, dk, 1.1);
+      if (e.bogen) for (let k = 0; k < 10; k++) { const a0 = k / 10 * Math.PI, a1 = (k + 1) / 10 * Math.PI, r = w / 2;
+        const s0 = x + r + Math.cos(a0) * r, s1 = x + r + Math.cos(a1) * r, y0 = top + Math.sin(a0) * r, y1 = top + Math.sin(a1) * r;
+        quad(P(s0, y0, 0), P(s1, y1, 0), P(s1, y1, -REV), P(s0, y0, -REV), dk); }
+      // Füllung: Glas oder Türblatt
+      const fill = e.typ === "tuer" ? e.farbe : e.glas;
+      if (e.bogen) { const sh = new THREE.Shape(); holePath(e, sh); const g = new THREE.ShapeGeometry(sh, 12); const pa = g.attributes.position;
+        c.set(fill); for (const i of g.index.array) { E.pos.push(...P(pa.getX(i), pa.getY(i), -REV + 0.02)); E.col.push(c.r, c.g, c.b); }
+        for (let k = 1; k < 9; k++) box(x + w * k / 9 - 0.015, x + w * k / 9 + 0.015, top, top + Math.sin(Math.acos(Math.abs(2 * k / 9 - 1))) * w / 2, -REV + 0.02, -REV + 0.05, "#111111"); // Oberlichtgitter
+      } else box(x, x + w, y, top, -REV, -REV + 0.02, fill);
+      if (e.typ === "fenster" && e.sprossen && !e.laden) { box(x + w / 2 - 0.03, x + w / 2 + 0.03, y, top, -REV + 0.02, -REV + 0.06, HOLZ_JS);
+        box(x, x + w, y + (top - y) * 0.62, y + (top - y) * 0.62 + 0.05, -REV + 0.02, -REV + 0.06, HOLZ_JS);
+        box(x, x + w, y, y + 0.06, -REV + 0.02, -REV + 0.06, HOLZ_JS); box(x, x + w, top - 0.06, top, -REV + 0.02, -REV + 0.06, HOLZ_JS); }
+      if (e.typ === "tuer" && !e.bogen) { box(x + w / 2 - 0.02, x + w / 2 + 0.02, y, top, -REV + 0.02, -REV + 0.05, "#000000", 0.4);
+        if (e.oberlicht) box(x, x + w, top - 0.55, top - 0.5, -REV + 0.02, -REV + 0.07, "#111111"); }
+      // Läden
+      if (e.laden) {
+        const lc = e.laden.farbe;
+        if (e.laden.art === "offen") { box(x - w / 2 - 0.02, x - 0.02, y, top, 0, 0.04, lc); box(x + w + 0.02, x + w * 1.5 + 0.02, y, top, 0, 0.04, lc);
+          for (const s0 of [x - w / 2, x + w + 0.02]) for (let yy = y + 0.1; yy < top - 0.05; yy += 0.11) box(s0 + 0.04, s0 + w / 2 - 0.04, yy, yy + 0.03, 0.04, 0.05, "#000000", 0.35); }
+        else { box(x + 0.01, x + w / 2 - 0.005, y, top, -0.06, -0.02, lc); box(x + w / 2 + 0.005, x + w - 0.01, y, top, -0.06, -0.02, lc);
+          if (e.laden.art === "lamellen") for (let yy = y + 0.08; yy < top - 0.05; yy += 0.09) box(x + 0.05, x + w - 0.05, yy, yy + 0.025, -0.02, -0.01, "#000000", 0.3);
+          else box(x + 0.06, x + w - 0.06, y + (top - y) * 0.5, y + (top - y) * 0.5 + 0.04, -0.02, -0.01, "#000000", 0.4); }
+      }
+      // Rahmen und Sims
+      if (e.rb > 0) { const r = e.rb, rc = e.rahmen; box(x - r, x, y - (e.sims ? 0 : r), top, 0, 0.05, rc); box(x + w, x + w + r, y - (e.sims ? 0 : r), top, 0, 0.05, rc);
+        if (!e.bogen) box(x - r, x + w + r, top, top + r, 0, 0.06, rc);
+        else for (let k = 0; k < 12; k++) { const a0 = k / 12 * Math.PI, a1 = (k + 1) / 12 * Math.PI, R0 = w / 2, R1 = w / 2 + r, cx = x + w / 2;
+          const p = (a, R, d) => P(cx + Math.cos(a) * R, top + Math.sin(a) * R, d);
+          quad(p(a0, R0, 0.05), p(a1, R0, 0.05), p(a1, R1, 0.05), p(a0, R1, 0.05), rc); }
+        if (!e.sims) box(x - r, x + w + r, y - r, y, 0, 0.05, rc); }
+      if (e.sims) box(x - 0.12 - (e.rb || 0), x + w + 0.12 + (e.rb || 0), y - 0.1, y, 0, 0.16, e.rahmen || "#e6dccb", 1.05);
+      if (e.gitter) for (let k = 1; k < 6; k++) box(x + w * k / 6 - 0.01, x + w * k / 6 + 0.01, y, top, 0.02, 0.05, "#222222");
+    } else if (e.typ === "rolltor") {
+      box(e.x - 0.12, e.x + e.w + 0.12, e.y + e.h, e.y + e.h + 0.35, 0, 0.12, e.rahmen);
+      box(e.x, e.x + e.w, e.y, e.y + e.h, -0.08, -0.06, e.farbe);
+      for (let yy = e.y + 0.08; yy < e.y + e.h; yy += 0.08) box(e.x, e.x + e.w, yy, yy + 0.012, -0.06, -0.05, "#000000", 0.45);
+      box(e.x - 0.02, e.x, e.y, e.y + e.h, -0.08, 0, dk); box(e.x + e.w, e.x + e.w + 0.02, e.y, e.y + e.h, -0.08, 0, dk);
+    } else if (e.typ === "balkon") {
+      box(e.x, e.x + e.w, e.y - e.dicke, e.y, 0, e.tiefe, e.farbe);
+      box(e.x, e.x + e.w, e.y + e.gelaender - 0.04, e.y + e.gelaender, e.tiefe - 0.06, e.tiefe - 0.02, "#1d1d1d");
+      box(e.x, e.x + e.w, e.y + 0.08, e.y + 0.11, e.tiefe - 0.06, e.tiefe - 0.03, "#1d1d1d");
+      for (let s = e.x + 0.06; s < e.x + e.w; s += 0.13) box(s, s + 0.02, e.y, e.y + e.gelaender, e.tiefe - 0.05, e.tiefe - 0.03, "#1d1d1d");
+      for (const s of [e.x, e.x + e.w - 0.03]) for (let d = 0.05; d < e.tiefe; d += 0.13) box(s, s + 0.03, e.y, e.y + e.gelaender, d, d + 0.02, "#1d1d1d");
+    } else if (e.typ === "band") {
+      box(0, f.W, e.y, e.y + e.h, 0, e.tiefe, e.farbe);
+    } else if (e.typ === "feld") { // Farbfeld, ausgespart um Öffnungen
+      const sh = new THREE.Shape(); sh.moveTo(e.x, e.y); sh.lineTo(e.x + e.w, e.y); sh.lineTo(e.x + e.w, e.y + e.h); sh.lineTo(e.x, e.y + e.h); sh.lineTo(e.x, e.y);
+      for (const o of openings) if (o.x > e.x && o.x + o.w < e.x + e.w && o.y >= e.y - 0.01 && o.y + o.h <= e.y + e.h + 0.01) { const hp = new THREE.Path(); holePath(o, hp); sh.holes.push(hp); }
+      const g = new THREE.ShapeGeometry(sh, 8), pa = g.attributes.position; c.set(e.farbe);
+      for (const i of g.index.array) { E.pos.push(...P(pa.getX(i), pa.getY(i), 0.012)); E.col.push(c.r, c.g, c.b); }
+    } else if (e.typ === "wappen") {
+      box(e.x, e.x + e.w, e.y, e.y + e.h, 0, 0.1, e.farbe); box(e.x + 0.15, e.x + e.w - 0.15, e.y + 0.15, e.y + e.h - 0.2, 0.1, 0.16, e.farbe, 0.9);
+    } else if (e.typ === "schild") {
+      if (e.haengend) { box(e.x - 0.02, e.x + 0.02, e.y, e.y + e.h, 0.15, 0.9, e.farbe); box(e.x - 0.015, e.x + 0.015, e.y + e.h, e.y + e.h + 0.04, 0, 0.95, "#222222"); }
+      else box(e.x, e.x + e.w, e.y, e.y + e.h, 0, 0.03, e.farbe);
+    } else if (e.typ === "balustrade") {
+      box(0, f.W, e.y, e.y + 0.15, -0.05, 0.25, e.sockel); box(0, f.W, e.y + e.h - 0.12, e.y + e.h, -0.05, 0.25, e.sockel);
+      for (let s = 0.1; s < f.W - 0.05; s += 0.16) { box(s, s + 0.09, e.y + 0.15, e.y + e.h - 0.12, 0.03, 0.15, e.farbe);
+        box(s - 0.015, s + 0.105, e.y + 0.3, e.y + 0.42, 0.01, 0.17, e.farbe, 0.95); }
+    }
+  }
+  return { W, E, wall, element };
+}
+const HOLZ_JS = "#6b4a2f";
+
 const GROUND_H = 3.4, UPPER_H = 3.1, BAY = 3.6;
 function roofZ(b, x, y) {
   const r = b.roof; if (!r) return b.top;
@@ -306,6 +454,7 @@ function buildBuildings(d) {
     for (const k of [0, 1, 2, 0, 2, 3]) { A.pos.push(p[k][0], p[k][1], -p[k][2]); A.uv.push(uv[k][0], uv[k][1]); }
     A.faceB.push(bi, bi);
   };
+  const PB = new Map(); // Fassadenname -> {builder, bIndex}
   const roofTile = new THREE.Color(0xb3603f), roofFlat = new THREE.Color(0xd2c8b6), c = new THREE.Color();
   const quad = (bi, p, uv, cr) => { // p: 4 Punkte [x,z,y] gegen den Uhrzeigersinn, uv: 4 [u,v]
     for (const k of [0, 1, 2, 0, 2, 3]) {
@@ -335,7 +484,24 @@ function buildBuildings(d) {
             if (da * de < 0) { const t = da / (da - de), m = [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t]; segs = [[a, m], [m, e]]; }
           }
           const L0 = Math.hypot(ring[k + 1][0] - ring[k][0], ring[k + 1][1] - ring[k][1]);
-          const ph = ri === 0 ? PHOTO.get(b.id + ":" + k) : null;
+          const pm = ri === 0 && FACADE_MODE === "nachbau" ? PARAM.get(b.id + ":" + k) : null;
+          if (pm) { // nachgebaute Fassade
+            const { f, e } = pm;
+            if (!PB.has(f.name)) PB.set(f.name, { B: paramBuilder(f), bi });
+            const pb = PB.get(f.name);
+            const bal = f.elemente.find(q => q.typ === "balustrade");
+            const [xa, ya] = ring[k], [xb, yb] = ring[k + 1];
+            if (b.id === f.edges[0].id && k === f.edges[0].k) { // eine durchgehende Wand für die ganze Fassade
+              const top = (bal ? bal.y : f.z1 - f.z0);
+              pb.B.wall(0, f.W, b.base - f.z0, top, top, 0, 0);
+              f.elemente.forEach(pb.B.element);
+            }
+            const t1 = roofZ(b, xa, ya), t2 = roofZ(b, xb, yb);
+            if (!bal && (t1 > eave + 0.05 || t2 > eave + 0.05))
+              quad(bi, [[xa, eave, ya], [xb, eave, yb], [xb, t2, yb], [xa, t1, ya]], [[0, 0], [1, 0], [1, (t2 - eave) / UPPER_H], [0, (t1 - eave) / UPPER_H]], cellRect(style, KIND.plain));
+            continue;
+          }
+          const ph = ri === 0 && FACADE_MODE === "foto" ? PHOTO.get(b.id + ":" + k) : null;
           if (ph) { // echte Fassade aus Foto
             const { f, u0: pu0, u1: pu1 } = ph, H = f.z1 - f.z0;
             for (const [[x1, y1], [x2, y2]] of segs) {
@@ -412,6 +578,18 @@ function buildBuildings(d) {
     g.computeVertexNormals();
     const m = new THREE.Mesh(g, photoMat(tex)); m.userData = { faceB: A.faceB, tile: d, photo: tex };
     meshes.push(m);
+  }
+  for (const [name, { B, bi }] of PB) {
+    for (const [mat, A] of [[matWallPutz, B.W.putz], [matWallBruch, B.W.bruchstein], [matElem, B.E]]) {
+      if (!A.pos.length) continue;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(A.pos, 3));
+      if (A.uv) g.setAttribute("uv", new THREE.Float32BufferAttribute(A.uv, 2));
+      g.setAttribute("color", new THREE.Float32BufferAttribute(A.col, 3));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, mat); m.userData = { tile: d, bIndex: bi, param: name };
+      meshes.push(m);
+    }
   }
   return [meshes, rings];
 }
@@ -544,6 +722,7 @@ const keys = {};
 addEventListener("keydown", e => {
   keys[e.code] = true;
   if (e.code === "KeyF") { P.fly = !P.fly; P.vz = 0; }
+  if (e.code === "KeyP") { FACADE_MODE = FACADE_MODE === "nachbau" ? "foto" : "nachbau"; for (const k of [...tiles.keys()]) unloadTile(k); lastTileKey = ""; }
   const n = parseInt(e.key); if (n >= 1 && n <= placeNames.length) teleport(placeNames[n - 1]);
 });
 addEventListener("keyup", e => keys[e.code] = false);
@@ -631,12 +810,12 @@ let hudT = 0;
 function updateHud() {
   const s = nearestStreet(P.x, P.y);
   streetEl.textContent = s || " ";
-  posEl.textContent = `Höhe ${P.z.toFixed(0)} m · ${P.fly ? "Fliegen" : "Gehen"} · ${tiles.size} Kacheln geladen`;
+  posEl.textContent = `Höhe ${P.z.toFixed(0)} m · ${P.fly ? "Fliegen" : "Gehen"} · Fassaden: ${FACADE_MODE === "nachbau" ? "Nachbau" : "Foto"} · ${tiles.size} Kacheln geladen`;
   ray.setFromCamera(new THREE.Vector2(0, 0), camera);
   const meshes = [...tiles.values()].flatMap(t => t.bmesh || []);
   const hit = ray.intersectObjects(meshes, false)[0];
   if (hit) {
-    const m = hit.object, b = m.userData.tile.buildings[m.userData.faceB[hit.faceIndex]];
+    const m = hit.object, b = m.userData.tile.buildings[m.userData.bIndex ?? m.userData.faceB[hit.faceIndex]];
     const inf = BINFO[b.ref] || {};
     const addr = (inf.addresses || []).slice(0, 3).map(esc).join("<br>");
     const hgt = (b.roof ? b.roof.R : b.top) - b.ground;
@@ -644,6 +823,7 @@ function updateHud() {
       `<br>Höhe ${hgt.toFixed(0)} m (${b.src === "LiDAR" ? "gemessen" : "geschätzt"})${b.roof ? ", Satteldach" : ""}` +
       `${inf.year ? "<br>Baujahr " + inf.year : ""}${inf.use ? "<br>" + (USE[inf.use] || inf.use) : ""}` +
       `<br><span style="opacity:.7">Kataster ${b.ref}</span>` +
+      (m.userData.param ? `<br><span style="opacity:.85">Fassade nachgebaut nach Foto (Taste P: Foto zeigen)</span>` : "") +
       (m.userData.photo ? (() => { const f = PHOTO_LIST.find(q => q.tex === m.userData.photo);
         return f ? `<br><span style="opacity:.85">Fassade: Foto von ${esc(f.fotograf)} (${new Date(f.aufnahme).getFullYear()}), Mapillary, CC BY-SA 4.0</span>` : ""; })() : "");
     infoEl.style.display = "block";

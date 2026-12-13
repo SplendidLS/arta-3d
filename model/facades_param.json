@@ -1,0 +1,1202 @@
+[
+ {
+  "name": "Ajuntament (Plaça de l'Ajuntament 1)",
+  "wand": {
+   "farbe": "#d9c8aa",
+   "material": "bruchstein"
+  },
+  "ecken": {
+   "farbe": "#e4d8c2",
+   "breite": 0.6
+  },
+  "elemente": [
+   {
+    "typ": "fenster",
+    "x": 0.55,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.86,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.17,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.48,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 5.79,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.1000000000000005,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 8.41,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.72,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 11.030000000000001,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.340000000000002,
+    "y": 11.45,
+    "w": 0.9,
+    "h": 0.68,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.35,
+    "y": 9.0,
+    "w": 0.92,
+    "h": 0.88,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.35,
+    "y": 7.15,
+    "w": 0.92,
+    "h": 1.3,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.65,
+    "y": 9.0,
+    "w": 0.92,
+    "h": 0.88,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.65,
+    "y": 7.15,
+    "w": 0.92,
+    "h": 1.3,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 11.05,
+    "y": 9.0,
+    "w": 0.92,
+    "h": 0.88,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 11.05,
+    "y": 7.15,
+    "w": 0.92,
+    "h": 1.3,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.45,
+    "y": 9.0,
+    "w": 0.92,
+    "h": 0.88,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.45,
+    "y": 7.15,
+    "w": 0.92,
+    "h": 1.3,
+    "laden": null,
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.2,
+    "y": 4.6,
+    "w": 0.98,
+    "h": 0.82,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.2,
+    "y": 2.95,
+    "w": 0.98,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 11.1,
+    "y": 4.6,
+    "w": 0.98,
+    "h": 0.82,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 11.1,
+    "y": 2.95,
+    "w": 0.98,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.55,
+    "y": 4.6,
+    "w": 0.98,
+    "h": 0.82,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.55,
+    "y": 2.95,
+    "w": 0.98,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.1,
+    "y": 2.95,
+    "w": 0.7,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#2f5a3a",
+     "art": "offen"
+    },
+    "rahmen": "#e4d8c2",
+    "rb": 0.16,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "tuer",
+    "x": 6.0,
+    "y": 6.23,
+    "w": 1.55,
+    "h": 2.84,
+    "farbe": "#6b4a2f",
+    "bogen": false,
+    "rahmen": "#e4d8c2",
+    "rb": 0.3,
+    "oberlicht": true,
+    "laden": null,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "balkon",
+    "x": 3.5,
+    "y": 6.23,
+    "w": 6.4,
+    "tiefe": 0.9,
+    "dicke": 0.3,
+    "gelaender": 1.0,
+    "farbe": "#d8ccb4"
+   },
+   {
+    "typ": "tuer",
+    "x": 5.22,
+    "y": 0.9,
+    "w": 2.72,
+    "h": 3.95,
+    "farbe": "#1f1f1f",
+    "bogen": true,
+    "rahmen": "#e4d8c2",
+    "rb": 0.45,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "wappen",
+    "x": 6.4,
+    "y": 9.7,
+    "w": 0.95,
+    "h": 1.05,
+    "farbe": "#d6c3a2"
+   },
+   {
+    "typ": "schild",
+    "x": 9.2,
+    "y": 3.3,
+    "w": 1.05,
+    "h": 0.6,
+    "farbe": "#f2efe6"
+   },
+   {
+    "typ": "band",
+    "y": 11.25,
+    "h": 0.15,
+    "tiefe": 0.08,
+    "farbe": "#e4d8c2"
+   },
+   {
+    "typ": "band",
+    "y": 12.45,
+    "h": 0.35,
+    "tiefe": 0.3,
+    "farbe": "#e4d8c2"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241301ED3904S_part1",
+    "k": 5,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": -0.0
+   }
+  ],
+  "z0": 131.0,
+  "z1": 144.0,
+  "W": 13.72,
+  "o": [
+   1502.39,
+   1775.95
+  ],
+  "dir": [
+   0.88338,
+   -0.46866
+  ],
+  "n": [
+   -0.46866,
+   -0.88338
+  ],
+  "quelle": "vermessen aus https://www.mapillary.com/app/?pKey=1138121459986987 (multimaze)"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 14 (blaue Persianes, sa Gripia)",
+  "wand": {
+   "farbe": "#ebe0cc",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "fenster",
+    "x": 1.05,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.8,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.7,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.8,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 13.1,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 16.7,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 20.75,
+    "y": 6.5,
+    "w": 1.25,
+    "h": 3.35,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.15,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.9,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.85,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.95,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 13.3,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 16.9,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "fenster",
+    "x": 20.85,
+    "y": 11.6,
+    "w": 0.75,
+    "h": 0.72,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "rahmen": "#b8aa95",
+    "rb": 0.14,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "tuer",
+    "x": 3.4,
+    "y": 0.15,
+    "w": 1.45,
+    "h": 4.8,
+    "farbe": "#3c6d9e",
+    "bogen": false,
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "tuer",
+    "x": 6.35,
+    "y": 0.15,
+    "w": 1.45,
+    "h": 4.8,
+    "farbe": "#3c6d9e",
+    "bogen": false,
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "tuer",
+    "x": 9.45,
+    "y": 0.15,
+    "w": 1.45,
+    "h": 4.8,
+    "farbe": "#3c6d9e",
+    "bogen": false,
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "tuer",
+    "x": 12.8,
+    "y": 0.15,
+    "w": 1.45,
+    "h": 4.8,
+    "farbe": "#3c6d9e",
+    "bogen": false,
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "lamellen"
+    },
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "tuer",
+    "x": 16.55,
+    "y": 0.15,
+    "w": 1.45,
+    "h": 4.8,
+    "farbe": "#3a4148",
+    "bogen": false,
+    "rahmen": "#b8aa95",
+    "rb": 0.2,
+    "oberlicht": true,
+    "laden": {
+     "farbe": "#3c6d9e",
+     "art": "offen"
+    },
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "tuer",
+    "x": 19.6,
+    "y": 0.0,
+    "w": 3.45,
+    "h": 5.1,
+    "farbe": "#59646e",
+    "bogen": true,
+    "rahmen": "#b8aa95",
+    "rb": 0.3,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "tuer",
+    "x": 0.5,
+    "y": 1.9,
+    "w": 0.55,
+    "h": 1.9,
+    "farbe": "#4a2c1c",
+    "bogen": false,
+    "rahmen": "#b8aa95",
+    "rb": 0.1,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "band",
+    "y": 6.25,
+    "h": 0.22,
+    "tiefe": 0.06,
+    "farbe": "#b8aa95"
+   },
+   {
+    "typ": "band",
+    "y": 11.1,
+    "h": 0.2,
+    "tiefe": 0.06,
+    "farbe": "#b8aa95"
+   },
+   {
+    "typ": "band",
+    "y": 12.55,
+    "h": 0.3,
+    "tiefe": 0.25,
+    "farbe": "#cfc3b0"
+   },
+   {
+    "typ": "schild",
+    "x": 4.25,
+    "y": 5.1,
+    "w": 0.75,
+    "h": 1.15,
+    "farbe": "#e3d2a8",
+    "haengend": true
+   },
+   {
+    "typ": "schild",
+    "x": 10.75,
+    "y": 4.85,
+    "w": 0.75,
+    "h": 1.15,
+    "farbe": "#e3d2a8",
+    "haengend": true
+   },
+   {
+    "typ": "schild",
+    "x": 14.35,
+    "y": 5.1,
+    "w": 0.75,
+    "h": 1.15,
+    "farbe": "#e3d2a8",
+    "haengend": true
+   }
+  ],
+  "edges": [
+   {
+    "id": "0141404ED3904S_part6",
+    "k": 7,
+    "u0": 0.0,
+    "u1": 0.4214,
+    "d0": -0.012,
+    "d1": -0.012
+   },
+   {
+    "id": "0141404ED3904S_part1",
+    "k": 0,
+    "u0": 0.4214,
+    "u1": 0.6742,
+    "d0": -0.012,
+    "d1": -0.005
+   },
+   {
+    "id": "0141404ED3904S_part6",
+    "k": 13,
+    "u0": 0.6742,
+    "u1": 0.8317,
+    "d0": -0.005,
+    "d1": 0.0
+   },
+   {
+    "id": "0141404ED3904S_part5",
+    "k": 0,
+    "u0": 0.8317,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": -0.001
+   }
+  ],
+  "z0": 131.0,
+  "z1": 143.86,
+  "W": 23.762,
+  "o": [
+   1472.35,
+   1741.103
+  ],
+  "dir": [
+   0.60016,
+   0.79988
+  ],
+  "n": [
+   0.79988,
+   -0.60016
+  ],
+  "quelle": "vermessen aus https://www.mapillary.com/app/?pKey=469335534401060 (multimaze)"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 21 (Balustrade)",
+  "wand": {
+   "farbe": "#d8b886",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.2,
+    "y": 7.12,
+    "w": 1.23,
+    "h": 1.45,
+    "farbe": "#d8b886"
+   },
+   {
+    "typ": "feld",
+    "x": 2.43,
+    "y": 7.12,
+    "w": 1.57,
+    "h": 1.45,
+    "farbe": "#d8b886"
+   },
+   {
+    "typ": "feld",
+    "x": 5.0,
+    "y": 7.12,
+    "w": 1.6,
+    "h": 1.45,
+    "farbe": "#d8b886"
+   },
+   {
+    "typ": "feld",
+    "x": 7.57,
+    "y": 7.12,
+    "w": 1.13,
+    "h": 1.45,
+    "farbe": "#d8b886"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.63,
+    "y": 7.93,
+    "w": 0.6,
+    "h": 0.45,
+    "laden": {
+     "farbe": "#1f3d33",
+     "art": "brett"
+    },
+    "rahmen": "#efeadf",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.25,
+    "y": 7.93,
+    "w": 0.6,
+    "h": 0.45,
+    "laden": {
+     "farbe": "#1f3d33",
+     "art": "brett"
+    },
+    "rahmen": "#efeadf",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.9,
+    "y": 7.93,
+    "w": 0.6,
+    "h": 0.45,
+    "laden": {
+     "farbe": "#1f3d33",
+     "art": "brett"
+    },
+    "rahmen": "#efeadf",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "band",
+    "y": 6.87,
+    "h": 0.25,
+    "tiefe": 0.08,
+    "farbe": "#5a4a3a"
+   },
+   {
+    "typ": "band",
+    "y": 9.0,
+    "h": 0.2,
+    "tiefe": 0.15,
+    "farbe": "#8c8273"
+   },
+   {
+    "typ": "balustrade",
+    "y": 9.2,
+    "h": 0.8,
+    "farbe": "#efeadf",
+    "sockel": "#4f4a44"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.2,
+    "y": 3.73,
+    "w": 1.4,
+    "h": 2.6,
+    "laden": {
+     "farbe": "#1f3d33",
+     "art": "brett"
+    },
+    "rahmen": "#efeadf",
+    "rb": 0.25,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "tuer",
+    "x": 3.8,
+    "y": 3.67,
+    "w": 1.33,
+    "h": 2.63,
+    "farbe": "#1f3d33",
+    "bogen": false,
+    "rahmen": "#efeadf",
+    "rb": 0.28,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "gemessen"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.37,
+    "y": 3.73,
+    "w": 1.36,
+    "h": 2.6,
+    "laden": {
+     "farbe": "#1f3d33",
+     "art": "brett"
+    },
+    "rahmen": "#efeadf",
+    "rb": 0.25,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "ergänzt"
+   },
+   {
+    "typ": "band",
+    "y": 3.4,
+    "h": 0.33,
+    "tiefe": 0.2,
+    "farbe": "#5a4f44"
+   },
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 8.9,
+    "h": 3.4,
+    "farbe": "#b9ad99"
+   },
+   {
+    "typ": "rolltor",
+    "x": 0.37,
+    "y": 0.0,
+    "w": 1.95,
+    "h": 2.4,
+    "farbe": "#9fa3a6",
+    "rahmen": "#8d8478"
+   },
+   {
+    "typ": "rolltor",
+    "x": 3.57,
+    "y": 0.0,
+    "w": 4.26,
+    "h": 2.37,
+    "farbe": "#a7aaac",
+    "rahmen": "#8d8478"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0141701ED3904S_part1",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": -0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 129.0,
+  "z1": 139.0,
+  "W": 8.906,
+  "o": [
+   1483.36,
+   1725.53
+  ],
+  "dir": [
+   -0.86686,
+   0.49856
+  ],
+  "n": [
+   0.49856,
+   0.86686
+  ],
+  "quelle": "vermessen aus https://www.mapillary.com/app/?pKey=311910987113982 (multimaze)"
+ }
+]
