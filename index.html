@@ -53,20 +53,21 @@ import * as THREE from "three";
 // ---------------------------------------------------------------- Daten
 async function findBase() {
   for (const b of ["model/", "../../model/"]) {
-    try { const r = await fetch(b + "meta.json"); if (r.ok) return [b, await r.json()]; } catch (e) {}
+    try { const r = await fetch(b + "meta.json", { cache: "no-store" }); if (r.ok) return [b, await r.json()]; } catch (e) {}
   }
   throw new Error("Modell nicht gefunden");
 }
 const [BASE, META] = await findBase();
 const TILE = META.tile, NX = META.tiles[0], NY = META.tiles[1];
+const VQ = "?v=" + (META.version || "1"); // neue Modellversion lädt alle Dateien neu
 let BINFO = {};
 // Fassaden aus Fotos (Mapillary, CC BY-SA 4.0): Schlüssel "Gebäudeteil:Kante"
 const PHOTO = new Map(), PHOTO_LIST = [];
 try {
-  const r = await fetch(BASE + "facades.json");
+  const r = await fetch(BASE + "facades.json" + VQ);
   if (r.ok) for (const f of await r.json()) { PHOTO_LIST.push(f); for (const e of f.edges) PHOTO.set(e.id + ":" + e.k, { f, u0: e.u0, u1: e.u1 }); }
 } catch (e) {}
-fetch(BASE + "buildings.json").then(r => r.json()).then(j => BINFO = j).catch(() => {});
+fetch(BASE + "buildings.json" + VQ).then(r => r.json()).then(j => BINFO = j).catch(() => {});
 document.getElementById("attr").innerHTML = META.attribution.concat(["Fassadenfotos: Mapillary-Fotografen, CC BY-SA 4.0 (Liste in QUELLEN.md)"]).join("<br>");
 
 // ---------------------------------------------------------------- Szene
@@ -234,7 +235,7 @@ const matRoof = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.
 const photoMats = new Map(), texLoader = new THREE.TextureLoader();
 function photoMat(tex) {
   if (!photoMats.has(tex)) {
-    const t = texLoader.load(BASE + tex); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const t = texLoader.load(BASE + tex + VQ); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     photoMats.set(tex, new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide }));
   }
   return photoMats.get(tex);
@@ -471,7 +472,7 @@ async function loadTile(i, j) {
   if (tiles.has(key) || loadingSet.has(key)) return;
   loadingSet.add(key);
   try {
-    const d = await (await fetch(BASE + "tiles/" + key + ".json")).json();
+    const d = await (await fetch(BASE + "tiles/" + key + ".json" + VQ)).json();
     const group = new THREE.Group();
     tiles.set(key, { data: d, group, rings: [], walls: [] });
     group.add(buildTerrain(d));
