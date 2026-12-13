@@ -1321,7 +1321,7 @@
  "attribution": [
   "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
   "Gebäude: Dirección General del Catastro (umgewandelt)",
-  "Gelände: MDT05 CC-BY 4.0 ign.es"
+  "Gelände und Höhen: MDT05, MDSn CC-BY 4.0 ign.es"
  ],
- "notes": "Gebäudehöhen aus Geschosszahl x 3.2 m geschätzt (noch ohne LiDAR)."
+ "notes": "Gebäudehöhen und Dachformen aus dem normalisierten Oberflächenmodell (IGN, LiDAR, 2,5 m); wo es fehlt, aus Geschosszahl x 3.2 m geschätzt."
 }
