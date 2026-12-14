@@ -23,5 +23,7 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de la Rosa 3 (Platzseite) | 21 | 2 | https://www.mapillary.com/app/?pKey=1082812952212642 |
 | Carrer de Rafel Blanes 15 (Palast) | 97 | 0 | Video IMG_7978, 29 bis 47 s |
 | Carrer de Rafel Blanes 17 | 18 | 0 | Video IMG_7978, 17 bis 27 s |
-| Plaça del Trespolet 2 / Carrer de Rafel Blanes 13 | 20 | 0 | Video IMG_7978, 51 bis 61 s |
+| Plaça del Trespolet 2 / Carrer de Rafel Blanes 13 | 20 | 0 | Video IMG_7978, 51 bis 60 s |
 | Carrer de Rafel Blanes 14 (Seite Rafel Blanes) | 29 | 2 | Video IMG_7977, 46 bis 57 s |
+| Carrer de Rafel Blanes 9 (Tür „11“) | 9 | 0 | Video IMG_7978, 61 bis 64 s |
+| Carrer de Rafel Blanes 5 (Garage, graue Läden) | 8 | 0 | Video IMG_7978, 65 bis 66 s |

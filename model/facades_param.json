@@ -3713,7 +3713,7 @@
    0.21269,
    0.97712
   ],
-  "quelle": "vermessen aus Video IMG_7978, 51 bis 61 s"
+  "quelle": "vermessen aus Video IMG_7978, 51 bis 60 s"
  },
  {
   "name": "Carrer de Rafel Blanes 14 (Seite Rafel Blanes)",
@@ -4264,5 +4264,318 @@
    -0.74338
   ],
   "quelle": "vermessen aus Video IMG_7977, 46 bis 57 s"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 9 (Tür „11“)",
+  "wand": {
+   "farbe": "#efe4c8",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "tuer",
+    "x": 2.4,
+    "y": 0.05,
+    "w": 1.2,
+    "h": 2.5,
+    "farbe": "#4a2a1a",
+    "bogen": false,
+    "rahmen": "#efe4c8",
+    "rb": 0.0,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 2.5,
+    "y": 4.7,
+    "w": 1.0,
+    "h": 1.9,
+    "laden": {
+     "farbe": "#5a3422",
+     "art": "offen"
+    },
+    "rahmen": "#f6eedc",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": true,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.6,
+    "y": 5.2,
+    "w": 0.7,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#5a3422",
+     "art": "offen"
+    },
+    "rahmen": "#f6eedc",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 0.35,
+    "y": 4.9,
+    "w": 1.2,
+    "h": 2.2,
+    "farbe": "#f6eedc",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.75,
+    "y": 8.3,
+    "w": 0.45,
+    "h": 0.35,
+    "laden": null,
+    "rahmen": "#f6eedc",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 2.8,
+    "y": 8.3,
+    "w": 0.45,
+    "h": 0.35,
+    "laden": null,
+    "rahmen": "#f6eedc",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 7.6,
+    "h": 0.12,
+    "tiefe": 0.02,
+    "farbe": "#f6eedc",
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 9.8,
+    "h": 0.3,
+    "tiefe": 0.2,
+    "farbe": "#f6eedc",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 6.2,
+    "h": 1.8,
+    "farbe": "#d8c9a0",
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0240402ED3904S_part1",
+    "k": 3,
+    "u0": 0.0,
+    "u1": 0.4655,
+    "d0": 0.0,
+    "d1": 0.0
+   },
+   {
+    "id": "0240402ED3904S_part4",
+    "k": 0,
+    "u0": 0.4655,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": -0.002
+   }
+  ],
+  "z0": 125.0,
+  "z1": 135.07,
+  "W": 6.224,
+  "o": [
+   1556.18,
+   1692.89
+  ],
+  "dir": [
+   -0.97683,
+   0.21401
+  ],
+  "n": [
+   0.21401,
+   0.97683
+  ],
+  "quelle": "vermessen aus Video IMG_7978, 61 bis 64 s"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 5 (Garage, graue Läden)",
+  "wand": {
+   "farbe": "#f1e8d4",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "rolltor",
+    "x": 0.4,
+    "y": 0.0,
+    "w": 2.2,
+    "h": 2.3,
+    "farbe": "#b7b9bb",
+    "rahmen": "#ddd6c6",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 3.2,
+    "y": 0.05,
+    "w": 1.0,
+    "h": 2.3,
+    "farbe": "#b8823f",
+    "bogen": false,
+    "rahmen": "#f1e8d4",
+    "rb": 0.0,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 6.6,
+    "y": 0.4,
+    "w": 0.85,
+    "h": 2.45,
+    "farbe": "#9e9496",
+    "bogen": false,
+    "rahmen": "#f1e8d4",
+    "rb": 0.0,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#9e9496",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.3,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.65,
+    "laden": {
+     "farbe": "#9e9496",
+     "art": "lamellen"
+    },
+    "rahmen": "#f1e8d4",
+    "rb": 0.0,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.4,
+    "y": 7.2,
+    "w": 0.8,
+    "h": 1.15,
+    "laden": {
+     "farbe": "#9e9496",
+     "art": "lamellen"
+    },
+    "rahmen": "#f1e8d4",
+    "rb": 0.0,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.5,
+    "y": 4.0,
+    "w": 1.0,
+    "h": 1.65,
+    "laden": {
+     "farbe": "#9e9496",
+     "art": "lamellen"
+    },
+    "rahmen": "#f1e8d4",
+    "rb": 0.0,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.6,
+    "y": 7.2,
+    "w": 0.8,
+    "h": 1.15,
+    "laden": {
+     "farbe": "#9e9496",
+     "art": "lamellen"
+    },
+    "rahmen": "#f1e8d4",
+    "rb": 0.0,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 9.7,
+    "h": 0.3,
+    "tiefe": 0.2,
+    "farbe": "#e6dcc6",
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0240403ED3904S_part3",
+    "k": 5,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 124.96,
+  "z1": 134.96,
+  "W": 9.448,
+  "o": [
+   1567.32,
+   1690.46
+  ],
+  "dir": [
+   -0.97688,
+   0.21379
+  ],
+  "n": [
+   0.21379,
+   0.97688
+  ],
+  "quelle": "vermessen aus Video IMG_7978, 65 bis 66 s"
  }
 ]
