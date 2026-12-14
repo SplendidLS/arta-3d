@@ -20,4 +20,8 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de Rafel Blanes 21 (Balustrade) | 17 | 2 | https://www.mapillary.com/app/?pKey=311910987113982 (multimaze) |
 | Carrer de Rafel Blanes 10 (Càritas) | 16 | 3 | https://www.mapillary.com/app/?pKey=933737567442450 |
 | Carrer de Rafel Blanes 19 (Hotel Casal d'Artà) | 19 | 4 | https://www.mapillary.com/app/?pKey=328628845472840 |
-| Carrer de la Rosa 3 (Platzseite) | 20 | 3 | https://www.mapillary.com/app/?pKey=1082812952212642 |
+| Carrer de la Rosa 3 (Platzseite) | 21 | 2 | https://www.mapillary.com/app/?pKey=1082812952212642 |
+| Carrer de Rafel Blanes 15 (Palast) | 97 | 0 | Video IMG_7978, 29 bis 47 s |
+| Carrer de Rafel Blanes 17 | 18 | 0 | Video IMG_7978, 17 bis 27 s |
+| Plaça del Trespolet 2 / Carrer de Rafel Blanes 13 | 20 | 0 | Video IMG_7978, 51 bis 61 s |
+| Carrer de Rafel Blanes 14 (Seite Rafel Blanes) | 29 | 2 | Video IMG_7977, 46 bis 57 s |
