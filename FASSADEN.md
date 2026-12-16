@@ -27,3 +27,11 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de Rafel Blanes 14 (Seite Rafel Blanes) | 29 | 2 | Video IMG_7977, 46 bis 57 s |
 | Carrer de Rafel Blanes 9 (Tür „11“) | 9 | 0 | Video IMG_7978, 61 bis 64 s |
 | Carrer de Rafel Blanes 5 (Garage, graue Läden) | 8 | 0 | Video IMG_7978, 65 bis 66 s |
+| Carrer Josep Sanxo de la Jordana 22 | 8 | 0 | Video IMG_8005, 0 bis 5 s |
+| Carrer Josep Sanxo de la Jordana 24 | 12 | 0 | Video IMG_8005, 5 bis 7 s |
+| Carrer Josep Sanxo de la Jordana 26 | 7 | 0 | Video IMG_8005, 7 bis 10 s |
+| Carrer Josep Sanxo de la Jordana 28 | 7 | 0 | Video IMG_8005, 10 bis 12 s |
+| Carrer Josep Sanxo de la Jordana 30 | 12 | 0 | Video IMG_8005, 12 bis 15 s |
+| Carrer del Pou Nou 21 | 13 | 3 | Video IMG_8006, 0 bis 3 s |
+| Carrer del Pou Nou 25 | 2 | 0 | Video IMG_8006, 3 bis 4 s |
+| Carrer del Pou Nou 27 | 11 | 0 | Video IMG_8006, 4 bis 8 s |
