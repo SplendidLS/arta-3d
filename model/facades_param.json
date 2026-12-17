@@ -5941,5 +5941,820 @@
    -0.52012
   ],
   "quelle": "vermessen aus Video IMG_8006, 4 bis 8 s"
+ },
+ {
+  "name": "Carrer del Pou Nou 16 (Seite Pou Nou)",
+  "wand": {
+   "farbe": "#e6d6a0",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 29.5,
+    "h": 0.8,
+    "farbe": "#9d968a",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.4,
+    "y": 1.2,
+    "w": 1.3,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.45,
+    "y": 4.5,
+    "w": 1.25,
+    "h": 1.1,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 7.2,
+    "y": 0.05,
+    "w": 1.6,
+    "h": 2.7,
+    "farbe": "#b5b9bb",
+    "bogen": false,
+    "rahmen": "#ece5cf",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.25,
+    "y": 4.35,
+    "w": 1.45,
+    "h": 1.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.22,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.65,
+    "y": 7.3,
+    "w": 0.7,
+    "h": 0.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 12.3,
+    "y": 0.05,
+    "w": 1.6,
+    "h": 2.7,
+    "farbe": "#b5b9bb",
+    "bogen": false,
+    "rahmen": "#ece5cf",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.350000000000001,
+    "y": 4.35,
+    "w": 1.45,
+    "h": 1.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.22,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.75,
+    "y": 7.3,
+    "w": 0.7,
+    "h": 0.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 15.6,
+    "y": 0.45,
+    "w": 1.55,
+    "h": 2.25,
+    "farbe": "#b5b9bb",
+    "bogen": false,
+    "rahmen": "#ece5cf",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 15.65,
+    "y": 4.35,
+    "w": 1.45,
+    "h": 1.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.22,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 16.05,
+    "y": 7.3,
+    "w": 0.7,
+    "h": 0.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 18.6,
+    "y": 0.45,
+    "w": 1.55,
+    "h": 2.25,
+    "farbe": "#b5b9bb",
+    "bogen": false,
+    "rahmen": "#ece5cf",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 18.650000000000002,
+    "y": 4.35,
+    "w": 1.45,
+    "h": 1.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.22,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 19.05,
+    "y": 7.3,
+    "w": 0.7,
+    "h": 0.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 21.6,
+    "y": 0.45,
+    "w": 1.55,
+    "h": 2.25,
+    "farbe": "#b5b9bb",
+    "bogen": false,
+    "rahmen": "#ece5cf",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 21.700000000000003,
+    "y": 4.1,
+    "w": 1.35,
+    "h": 1.85,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "offen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.15,
+    "sims": true,
+    "gitter": true,
+    "glas": "#3b3a36",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 22.05,
+    "y": 7.3,
+    "w": 0.7,
+    "h": 0.4,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 7.75,
+    "y": 3.0,
+    "w": 0.45,
+    "h": 0.22,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 23.9,
+    "y": 0.05,
+    "w": 1.4,
+    "h": 2.6,
+    "farbe": "#b5b9bb",
+    "bogen": false,
+    "rahmen": "#ece5cf",
+    "rb": 0.22,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 24.35,
+    "y": 2.95,
+    "w": 0.45,
+    "h": 0.22,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 26.1,
+    "y": 1.5,
+    "w": 1.8,
+    "h": 1.3,
+    "farbe": "#efe8cf",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 26.0,
+    "y": 1.4,
+    "w": 2.0,
+    "h": 0.12,
+    "tiefe": 0.04,
+    "farbe": "#ece5cf",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 26.5,
+    "y": 4.6,
+    "w": 1.2,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#b5b9bb",
+     "art": "lamellen"
+    },
+    "rahmen": "#ece5cf",
+    "rb": 0.2,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 3.55,
+    "h": 0.12,
+    "tiefe": 0.03,
+    "farbe": "#ece5cf",
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 6.9,
+    "h": 0.1,
+    "tiefe": 0.02,
+    "farbe": "#ece5cf",
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0242214ED3904S_part8",
+    "k": 16,
+    "u0": 0.2672,
+    "u1": 0.7312,
+    "d0": -0.517,
+    "d1": -0.517
+   },
+   {
+    "id": "0242214ED3904S_part5",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 0.1655,
+    "d0": 0.0,
+    "d1": -0.487
+   },
+   {
+    "id": "0242214ED3904S_part8",
+    "k": 15,
+    "u0": 0.1749,
+    "u1": 0.2672,
+    "d0": -0.515,
+    "d1": -0.517
+   },
+   {
+    "id": "0242214ED3904S_part8",
+    "k": 17,
+    "u0": 0.7312,
+    "u1": 0.8425,
+    "d0": -0.517,
+    "d1": -0.553
+   },
+   {
+    "id": "0242214ED3904S_part2",
+    "k": 1,
+    "u0": 0.8476,
+    "u1": 1.0,
+    "d0": -0.551,
+    "d1": -0.561
+   }
+  ],
+  "z0": 134.0,
+  "z1": 144.18,
+  "W": 29.317,
+  "o": [
+   1487.73,
+   1854.57
+  ],
+  "dir": [
+   -0.58817,
+   -0.80874
+  ],
+  "n": [
+   -0.80874,
+   0.58817
+  ],
+  "quelle": "vermessen aus Video IMG_8021, 0 bis 19 s"
+ },
+ {
+  "name": "Carrer del Pou Nou 18",
+  "wand": {
+   "farbe": "#c7b48e",
+   "material": "bruchstein"
+  },
+  "elemente": [
+   {
+    "typ": "fenster",
+    "x": 2.0,
+    "y": 1.0,
+    "w": 1.2,
+    "h": 1.3,
+    "laden": {
+     "farbe": "#4f3020",
+     "art": "offen"
+    },
+    "rahmen": "#d6c39a",
+    "rb": 0.15,
+    "sims": true,
+    "gitter": false,
+    "glas": "#3a2a20",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 2.15,
+    "y": 4.2,
+    "w": 0.9,
+    "h": 0.65,
+    "laden": {
+     "farbe": "#4f3020",
+     "art": "offen"
+    },
+    "rahmen": "#d6c39a",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 5.5,
+    "y": 0.0,
+    "w": 1.1,
+    "h": 2.2,
+    "farbe": "#5a3a26",
+    "bogen": true,
+    "rahmen": "#d6c39a",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 5.85,
+    "y": 2.55,
+    "w": 0.4,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 5.5,
+    "y": 4.3,
+    "w": 1.1,
+    "h": 0.7,
+    "laden": {
+     "farbe": "#4f3020",
+     "art": "offen"
+    },
+    "rahmen": "#d6c39a",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.2,
+    "y": 1.3,
+    "w": 0.35,
+    "h": 0.3,
+    "laden": null,
+    "rahmen": "#d6c39a",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": true,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0242215ED3904S_part3",
+    "k": 8,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": -0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 136.0,
+  "z1": 143.0,
+  "W": 10.862,
+  "o": [
+   1491.57,
+   1865.42
+  ],
+  "dir": [
+   -0.39036,
+   -0.92066
+  ],
+  "n": [
+   -0.92066,
+   0.39036
+  ],
+  "quelle": "vermessen aus Video IMG_8021, 19 bis 28 s"
+ },
+ {
+  "name": "Carrer del Pou Nou 20",
+  "wand": {
+   "farbe": "#ebe3cd",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 8.9,
+    "h": 1.0,
+    "farbe": "#d3c8aa",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.9,
+    "y": 1.0,
+    "w": 0.85,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "offen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#d9d3c2",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.5249999999999999,
+    "y": 4.0,
+    "w": 1.6,
+    "h": 1.1,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "offen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.575,
+    "y": 6.9,
+    "w": 1.5,
+    "h": 0.65,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "lamellen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.6,
+    "y": 1.0,
+    "w": 2.0,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "offen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#d9d3c2",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.15,
+    "y": 4.0,
+    "w": 0.9,
+    "h": 1.1,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "offen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.2,
+    "y": 6.9,
+    "w": 0.8,
+    "h": 0.65,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "lamellen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.4,
+    "y": 1.0,
+    "w": 0.9,
+    "h": 1.2,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "offen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#d9d3c2",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.4,
+    "y": 4.0,
+    "w": 0.9,
+    "h": 1.1,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "offen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.5,
+    "y": 6.9,
+    "w": 0.7,
+    "h": 0.65,
+    "laden": {
+     "farbe": "#45302a",
+     "art": "lamellen"
+    },
+    "rahmen": "#f3ecd9",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 5.7,
+    "y": 1.3,
+    "w": 1.4,
+    "h": 0.8,
+    "farbe": "#efe8d6",
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 3.5,
+    "h": 0.1,
+    "tiefe": 0.02,
+    "farbe": "#f3ecd9",
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0242304ED3904S_part6",
+    "k": 9,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 136.48,
+  "z1": 145.48,
+  "W": 8.897,
+  "o": [
+   1497.37,
+   1878.81
+  ],
+  "dir": [
+   -0.33605,
+   -0.94184
+  ],
+  "n": [
+   -0.94184,
+   0.33605
+  ],
+  "quelle": "vermessen aus Video IMG_8021, 30 bis 36 s"
  }
 ]

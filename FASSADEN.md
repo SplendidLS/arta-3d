@@ -35,3 +35,6 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer del Pou Nou 21 | 13 | 3 | Video IMG_8006, 0 bis 3 s |
 | Carrer del Pou Nou 25 | 2 | 0 | Video IMG_8006, 3 bis 4 s |
 | Carrer del Pou Nou 27 | 11 | 0 | Video IMG_8006, 4 bis 8 s |
+| Carrer del Pou Nou 16 (Seite Pou Nou) | 26 | 0 | Video IMG_8021, 0 bis 19 s |
+| Carrer del Pou Nou 18 | 6 | 0 | Video IMG_8021, 19 bis 28 s |
+| Carrer del Pou Nou 20 | 12 | 0 | Video IMG_8021, 30 bis 36 s |
