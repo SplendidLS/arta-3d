@@ -410,10 +410,25 @@ function paramBuilder(f) {
     } else if (e.typ === "schrift") {
       T.push({ q: [P(e.x, e.y, 0.03), P(e.x + e.w, e.y, 0.03), P(e.x + e.w, e.y + e.h, 0.03), P(e.x, e.y + e.h, 0.03)], text: e.text, farbe: e.farbe, w: e.w, h: e.h });
     } else if (e.typ === "feld") { // Farbfeld, ausgespart um Öffnungen
-      const sh = new THREE.Shape(); sh.moveTo(e.x, e.y); sh.lineTo(e.x + e.w, e.y); sh.lineTo(e.x + e.w, e.y + e.h); sh.lineTo(e.x, e.y + e.h); sh.lineTo(e.x, e.y);
-      for (const o of openings) if (o.x > e.x && o.x + o.w < e.x + e.w && o.y >= e.y - 0.01 && o.y + o.h <= e.y + e.h + 0.01) { const hp = new THREE.Path(); holePath(o, hp); sh.holes.push(hp); }
-      const g = new THREE.ShapeGeometry(sh, 8), pa = g.attributes.position; c.set(e.farbe);
-      for (const i of g.index.array) { E.pos.push(...P(pa.getX(i), pa.getY(i), 0.012)); E.col.push(c.r, c.g, c.b); }
+      // Öffnungen ganz im Feld werden als Loch ausgespart; Öffnungen, die über den Feldrand reichen, schneiden das Feld streifenweise
+      const drin = (o, x0, x1, y0, y1) => o.x > x0 && o.x + o.w < x1 && o.y >= y0 - 0.01 && o.y + o.h <= y1 + 0.01;
+      const cuts = openings.filter(o => !drin(o, e.x, e.x + e.w, e.y, e.y + e.h) && o.x < e.x + e.w && o.x + o.w > e.x && o.y < e.y + e.h && o.y + o.h > e.y)
+        .map(o => [Math.max(o.x, e.x), Math.min(o.x + o.w, e.x + e.w), Math.max(o.y, e.y), Math.min(o.y + o.h, e.y + e.h)]);
+      const xs = [...new Set([e.x, e.x + e.w, ...cuts.flatMap(r => [r[0], r[1]])])].sort((a, b) => a - b);
+      c.set(e.farbe);
+      for (let i = 0; i < xs.length - 1; i++) {
+        const x0 = xs[i], x1 = xs[i + 1], xm = (x0 + x1) / 2; if (x1 - x0 < 1e-4) continue;
+        const cy = cuts.filter(r => r[0] < xm && r[1] > xm).map(r => [r[2], r[3]]).sort((a, b) => a[0] - b[0]);
+        const seg = []; let y = e.y;
+        for (const [a, b] of cy) { if (a > y + 1e-4) seg.push([y, a]); y = Math.max(y, b); }
+        if (e.y + e.h > y + 1e-4) seg.push([y, e.y + e.h]);
+        for (const [y0, y1] of seg) {
+          const sh = new THREE.Shape(); sh.moveTo(x0, y0); sh.lineTo(x1, y0); sh.lineTo(x1, y1); sh.lineTo(x0, y1); sh.lineTo(x0, y0);
+          for (const o of openings) if (drin(o, x0, x1, y0, y1)) { const hp = new THREE.Path(); holePath(o, hp); sh.holes.push(hp); }
+          const g = new THREE.ShapeGeometry(sh, 8), pa = g.attributes.position;
+          for (const k of g.index.array) { E.pos.push(...P(pa.getX(k), pa.getY(k), 0.012)); E.col.push(c.r, c.g, c.b); }
+        }
+      }
     } else if (e.typ === "wappen") {
       box(e.x, e.x + e.w, e.y, e.y + e.h, 0, 0.1, e.farbe); box(e.x + 0.15, e.x + e.w - 0.15, e.y + 0.15, e.y + e.h - 0.2, 0.1, 0.16, e.farbe, 0.9);
     } else if (e.typ === "schild") {

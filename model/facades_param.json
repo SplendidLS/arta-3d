@@ -4731,7 +4731,7 @@
  {
   "name": "Carrer Josep Sanxo de la Jordana 24",
   "wand": {
-   "farbe": "#f1e9d6",
+   "farbe": "#f4f2ea",
    "material": "putz"
   },
   "elemente": [
@@ -4740,8 +4740,8 @@
     "x": 0.0,
     "y": 0.0,
     "w": 7.6,
-    "h": 1.2,
-    "farbe": "#a9a08e",
+    "h": 1.7,
+    "farbe": "#8e8a80",
     "quelle": "Video"
    },
    {
@@ -4768,13 +4768,13 @@
     "y": 0.05,
     "w": 1.6,
     "h": 2.6,
-    "farbe": "#a87838",
+    "farbe": "#8f7438",
     "bogen": false,
     "rahmen": "#d8c29a",
     "rb": 0.25,
     "oberlicht": false,
     "laden": {
-     "farbe": "#a87838",
+     "farbe": "#8f7438",
      "art": "lamellen"
     },
     "quelle": "Video"
@@ -4958,13 +4958,17 @@
     "quelle": "Video"
    },
    {
-    "typ": "rolltor",
+    "typ": "tuer",
     "x": 0.6,
     "y": 0.0,
     "w": 3.0,
-    "h": 2.4,
-    "farbe": "#b9bab4",
+    "h": 2.6,
+    "farbe": "#c9ccca",
+    "bogen": false,
     "rahmen": "#e2d8c2",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": null,
     "quelle": "Video"
    },
    {
@@ -5260,20 +5264,21 @@
     "quelle": "Video"
    },
    {
-    "typ": "tuer",
+    "typ": "fenster",
     "x": 6.7,
-    "y": 0.15,
-    "w": 1.05,
-    "h": 2.35,
-    "farbe": "#2f6b3a",
-    "bogen": false,
-    "rahmen": "#e4dccb",
-    "rb": 0.2,
-    "oberlicht": false,
+    "y": 0.4,
+    "w": 0.95,
+    "h": 2.05,
     "laden": {
      "farbe": "#2f6b3a",
-     "art": "lamellen"
+     "art": "offen"
     },
+    "rahmen": "#e4dccb",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#e9e6dc",
+    "sprossen": true,
     "quelle": "Video"
    },
    {
@@ -6756,5 +6761,1466 @@
    0.33605
   ],
   "quelle": "vermessen aus Video IMG_8021, 30 bis 36 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 2",
+  "wand": {
+   "farbe": "#c2ad86",
+   "material": "bruchstein"
+  },
+  "elemente": [
+   {
+    "typ": "fenster",
+    "x": 0.5,
+    "y": 1.3,
+    "w": 0.6,
+    "h": 0.5,
+    "laden": null,
+    "rahmen": "#cdb894",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b2620",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 2.3,
+    "y": 0.05,
+    "w": 1.3,
+    "h": 2.3,
+    "farbe": "#8d877c",
+    "bogen": false,
+    "rahmen": "#cdb894",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 2.8,
+    "y": 2.6,
+    "w": 0.3,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241405ED3904S_part1",
+    "k": 10,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 126.79,
+  "z1": 135.04,
+  "W": 5.264,
+  "o": [
+   1568.09,
+   1760.39
+  ],
+  "dir": [
+   0.72954,
+   -0.68394
+  ],
+  "n": [
+   -0.68394,
+   -0.72954
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 0 bis 3 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 4",
+  "wand": {
+   "farbe": "#ece2c8",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.3,
+    "y": 4.0,
+    "w": 1.1,
+    "h": 1.6,
+    "farbe": "#b9c3a4",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 1.5,
+    "y": 0.3,
+    "w": 1.1,
+    "h": 2.3,
+    "farbe": "#a5413f",
+    "bogen": false,
+    "rahmen": "#e6dcc3",
+    "rb": 0.12,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.6,
+    "y": 0.3,
+    "w": 1.2,
+    "h": 2.25,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "offen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": true,
+    "glas": "#4a4440",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 6.0,
+    "y": 0.05,
+    "w": 1.2,
+    "h": 2.5,
+    "farbe": "#8a6a48",
+    "bogen": false,
+    "rahmen": "#e6dcc3",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 6.45,
+    "y": 2.75,
+    "w": 0.3,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 7.9,
+    "y": 1.6,
+    "w": 0.45,
+    "h": 0.35,
+    "farbe": "#d8d6d0",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 9.2,
+    "y": 0.15,
+    "w": 1.3,
+    "h": 2.5,
+    "farbe": "#a5413f",
+    "bogen": false,
+    "rahmen": "#e6dcc3",
+    "rb": 0.12,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.7,
+    "y": 4.2,
+    "w": 1.05,
+    "h": 1.8,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.1,
+    "y": 4.2,
+    "w": 1.05,
+    "h": 1.8,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.3,
+    "y": 4.2,
+    "w": 1.05,
+    "h": 1.8,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.8,
+    "y": 8.4,
+    "w": 0.4,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.1,
+    "y": 8.4,
+    "w": 0.4,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.5,
+    "y": 8.4,
+    "w": 0.4,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.7,
+    "y": 8.4,
+    "w": 0.4,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#a5413f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6dcc3",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241406ED3904S_part1",
+    "k": 16,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 127.0,
+  "z1": 138.0,
+  "W": 11.454,
+  "o": [
+   1559.73,
+   1768.22
+  ],
+  "dir": [
+   0.72986,
+   -0.68359
+  ],
+  "n": [
+   -0.68359,
+   -0.72986
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 3 bis 10 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 6",
+  "wand": {
+   "farbe": "#f0ece1",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 7.7,
+    "h": 1.0,
+    "farbe": "#cbbf9f",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.6,
+    "y": 1.0,
+    "w": 1.15,
+    "h": 1.1,
+    "laden": {
+     "farbe": "#9c8f7a",
+     "art": "offen"
+    },
+    "rahmen": "#e6e1d4",
+    "rb": 0.1,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2a2a2a",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 2.6,
+    "y": 0.05,
+    "w": 0.95,
+    "h": 2.3,
+    "farbe": "#1f1f1f",
+    "bogen": false,
+    "rahmen": "#f3f1ea",
+    "rb": 0.12,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 4.3,
+    "y": 0.0,
+    "w": 2.5,
+    "h": 2.25,
+    "farbe": "#3d3b38",
+    "bogen": false,
+    "rahmen": "#f3f1ea",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 4.3,
+    "y": 2.25,
+    "w": 2.5,
+    "h": 0.5,
+    "farbe": "#f6f5f0",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.7,
+    "y": 3.7,
+    "w": 1.0,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#a7a59f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6e1d4",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 5.0,
+    "y": 3.7,
+    "w": 1.1,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#a7a59f",
+     "art": "lamellen"
+    },
+    "rahmen": "#e6e1d4",
+    "rb": 0.12,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241407ED3904S_part3",
+    "k": 6,
+    "u0": 0.229,
+    "u1": 1.0,
+    "d0": -0.0,
+    "d1": 0.0
+   },
+   {
+    "id": "0241407ED3904S_part3",
+    "k": 5,
+    "u0": 0.0,
+    "u1": 0.229,
+    "d0": -0.993,
+    "d1": -0.0
+   }
+  ],
+  "z0": 128.0,
+  "z1": 136.0,
+  "W": 7.454,
+  "o": [
+   1552.454,
+   1769.841
+  ],
+  "dir": [
+   0.97606,
+   -0.21748
+  ],
+  "n": [
+   -0.21748,
+   -0.97606
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 10 bis 18 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 10",
+  "wand": {
+   "farbe": "#efe5bf",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 6.2,
+    "h": 1.4,
+    "farbe": "#8f8676",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 0.8,
+    "y": 0.05,
+    "w": 1.4,
+    "h": 2.5,
+    "farbe": "#9a5a2a",
+    "bogen": false,
+    "rahmen": "#e9e1c8",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 1.3,
+    "y": 2.8,
+    "w": 0.3,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.6,
+    "y": 0.5,
+    "w": 1.1,
+    "h": 1.9,
+    "laden": {
+     "farbe": "#4a3022",
+     "art": "lamellen"
+    },
+    "rahmen": "#e9e1c8",
+    "rb": 0.25,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.95,
+    "y": 4.3,
+    "w": 1.0,
+    "h": 1.3,
+    "laden": {
+     "farbe": "#4a3022",
+     "art": "lamellen"
+    },
+    "rahmen": "#e9e1c8",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 3.5,
+    "y": 4.2,
+    "w": 1.3,
+    "h": 1.5,
+    "farbe": "#e9e1c8",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.25,
+    "y": 8.4,
+    "w": 0.4,
+    "h": 0.3,
+    "laden": {
+     "farbe": "#4a3022",
+     "art": "lamellen"
+    },
+    "rahmen": "#e9e1c8",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.85,
+    "y": 8.4,
+    "w": 0.4,
+    "h": 0.3,
+    "laden": {
+     "farbe": "#4a3022",
+     "art": "lamellen"
+    },
+    "rahmen": "#e9e1c8",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241409ED3904S_part1",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 129.0,
+  "z1": 138.25,
+  "W": 6.182,
+  "o": [
+   1541.38,
+   1781.4
+  ],
+  "dir": [
+   0.7231,
+   -0.69075
+  ],
+  "n": [
+   -0.69075,
+   -0.7231
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 23 bis 28 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 12",
+  "wand": {
+   "farbe": "#eee2bd",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 14.8,
+    "h": 1.6,
+    "farbe": "#cbc7bf",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 0.9,
+    "y": 0.35,
+    "w": 1.2,
+    "h": 2.3,
+    "farbe": "#aeb6c0",
+    "bogen": false,
+    "rahmen": "#e3d9be",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.6,
+    "y": 1.0,
+    "w": 1.2,
+    "h": 1.4,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.25,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 9.2,
+    "y": 0.35,
+    "w": 1.2,
+    "h": 2.3,
+    "farbe": "#aeb6c0",
+    "bogen": false,
+    "rahmen": "#e3d9be",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 12.2,
+    "y": 0.35,
+    "w": 1.2,
+    "h": 2.3,
+    "farbe": "#aeb6c0",
+    "bogen": false,
+    "rahmen": "#e3d9be",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 6.4,
+    "y": 0.05,
+    "w": 1.4,
+    "h": 2.8,
+    "farbe": "#3c2a1e",
+    "bogen": true,
+    "rahmen": "#e9e4d6",
+    "rb": 0.2,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 6.95,
+    "y": 3.05,
+    "w": 0.3,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 5.6,
+    "y": 1.3,
+    "w": 0.35,
+    "h": 0.3,
+    "farbe": "#5fb6b8",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.9,
+    "y": 4.0,
+    "w": 1.2,
+    "h": 2.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.05,
+    "y": 7.7,
+    "w": 0.9,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.6,
+    "y": 4.0,
+    "w": 1.2,
+    "h": 2.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.75,
+    "y": 7.7,
+    "w": 0.9,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.5,
+    "y": 4.0,
+    "w": 1.2,
+    "h": 2.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "balkon",
+    "x": 6.1,
+    "y": 3.85,
+    "w": 2.0,
+    "tiefe": 0.6,
+    "dicke": 0.22,
+    "gelaender": 0.95,
+    "farbe": "#d9d2c0",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.65,
+    "y": 7.7,
+    "w": 0.9,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.2,
+    "y": 4.0,
+    "w": 1.2,
+    "h": 2.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 9.35,
+    "y": 7.7,
+    "w": 0.9,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.2,
+    "y": 4.0,
+    "w": 1.2,
+    "h": 2.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.2,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.35,
+    "y": 7.7,
+    "w": 0.9,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#aeb6c0",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d9be",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 3.5,
+    "h": 0.1,
+    "tiefe": 0.02,
+    "farbe": "#e3d9be",
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 7.2,
+    "h": 0.12,
+    "tiefe": 0.02,
+    "farbe": "#e3d9be",
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241410ED3904S_part3",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 0.5124,
+    "d0": 0.0,
+    "d1": 0.0
+   },
+   {
+    "id": "0241410ED3904S_part3",
+    "k": 2,
+    "u0": 0.5124,
+    "u1": 0.7275,
+    "d0": 0.0,
+    "d1": -0.02
+   },
+   {
+    "id": "0241410ED3904S_part3",
+    "k": 3,
+    "u0": 0.7275,
+    "u1": 1.0,
+    "d0": -0.02,
+    "d1": -0.022
+   }
+  ],
+  "z0": 130.08,
+  "z1": 140.33,
+  "W": 14.796,
+  "o": [
+   1530.69,
+   1791.63
+  ],
+  "dir": [
+   0.72147,
+   -0.69245
+  ],
+  "n": [
+   -0.69245,
+   -0.72147
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 28 bis 41 s"
+ },
+ {
+  "name": "Costa d'en Torreta 1 (Seite Jordana)",
+  "wand": {
+   "farbe": "#e4d3a6",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "fenster",
+    "x": 0.4,
+    "y": 0.7,
+    "w": 0.95,
+    "h": 1.6,
+    "laden": {
+     "farbe": "#6a4428",
+     "art": "lamellen"
+    },
+    "rahmen": "#efe5c8",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.55,
+    "y": 4.6,
+    "w": 0.65,
+    "h": 0.75,
+    "laden": {
+     "farbe": "#6a4428",
+     "art": "lamellen"
+    },
+    "rahmen": "#efe5c8",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 2.3,
+    "y": 3.3,
+    "w": 0.6,
+    "h": 0.8,
+    "laden": {
+     "farbe": "#c5c7c6",
+     "art": "lamellen"
+    },
+    "rahmen": "#e2d4ae",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 2.3,
+    "y": 5.8,
+    "w": 0.6,
+    "h": 0.8,
+    "laden": {
+     "farbe": "#c5c7c6",
+     "art": "lamellen"
+    },
+    "rahmen": "#e2d4ae",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 3.2,
+    "y": 0.1,
+    "w": 0.75,
+    "h": 1.6,
+    "farbe": "#9e8b6a",
+    "bogen": true,
+    "rahmen": "#d4c29b",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.35,
+    "y": 2.1,
+    "w": 0.4,
+    "h": 0.3,
+    "laden": null,
+    "rahmen": "#d4c29b",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2a2620",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0242205ED3904S_part3",
+    "k": 3,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 131.75,
+  "z1": 140.75,
+  "W": 4.292,
+  "o": [
+   1524.6,
+   1796.09
+  ],
+  "dir": [
+   0.86681,
+   -0.49865
+  ],
+  "n": [
+   -0.49865,
+   -0.86681
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 42 bis 47 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 16",
+  "wand": {
+   "farbe": "#f0e6c4",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "tuer",
+    "x": 0.8,
+    "y": 0.05,
+    "w": 1.5,
+    "h": 2.6,
+    "farbe": "#b98a3a",
+    "bogen": false,
+    "rahmen": "#efe6cc",
+    "rb": 0.25,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 1.4,
+    "y": 2.85,
+    "w": 0.3,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.4,
+    "y": 0.5,
+    "w": 1.0,
+    "h": 1.8,
+    "laden": {
+     "farbe": "#7a4f2a",
+     "art": "lamellen"
+    },
+    "rahmen": "#efe6cc",
+    "rb": 0.25,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.45,
+    "y": 4.3,
+    "w": 0.9,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#5a3a26",
+     "art": "lamellen"
+    },
+    "rahmen": "#efe6cc",
+    "rb": 0.18,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.3,
+    "y": 7.6,
+    "w": 0.45,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#5a3a26",
+     "art": "lamellen"
+    },
+    "rahmen": "#efe6cc",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.65,
+    "y": 7.6,
+    "w": 0.45,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#5a3a26",
+     "art": "lamellen"
+    },
+    "rahmen": "#efe6cc",
+    "rb": 0.06,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0242206ED3904S_part2",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 131.95,
+  "z1": 141.95,
+  "W": 5.34,
+  "o": [
+   1519.77,
+   1798.87
+  ],
+  "dir": [
+   0.86709,
+   -0.49815
+  ],
+  "n": [
+   -0.49815,
+   -0.86709
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 47 bis 50 s"
+ },
+ {
+  "name": "Carrer Josep Sanxo de la Jordana 18",
+  "wand": {
+   "farbe": "#e8c86a",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 8.4,
+    "h": 1.0,
+    "farbe": "#d9cdb0",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 0.7,
+    "y": 0.2,
+    "w": 1.1,
+    "h": 2.2,
+    "farbe": "#b8c0c8",
+    "bogen": false,
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 3.4,
+    "y": 0.05,
+    "w": 1.1,
+    "h": 2.4,
+    "farbe": "#5b4230",
+    "bogen": false,
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "schild",
+    "x": 3.8,
+    "y": 2.6,
+    "w": 0.3,
+    "h": 0.2,
+    "farbe": "#f4f2ec",
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 5.8,
+    "y": 0.2,
+    "w": 1.2,
+    "h": 2.3,
+    "farbe": "#b8c0c8",
+    "bogen": false,
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 0.8,
+    "y": 4.2,
+    "w": 1.1,
+    "h": 1.6,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.4,
+    "y": 4.2,
+    "w": 1.1,
+    "h": 1.6,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 5.9,
+    "y": 4.2,
+    "w": 1.1,
+    "h": 1.6,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.1,
+    "y": 7.7,
+    "w": 0.55,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 3.7,
+    "y": 7.7,
+    "w": 0.55,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.2,
+    "y": 7.7,
+    "w": 0.55,
+    "h": 0.35,
+    "laden": {
+     "farbe": "#b8c0c8",
+     "art": "lamellen"
+    },
+    "rahmen": "#f0e2b4",
+    "rb": 0.0,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0242207ED3904S_part1",
+    "k": 2,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": -0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 132.0,
+  "z1": 142.0,
+  "W": 8.403,
+  "o": [
+   1512.17,
+   1803.23
+  ],
+  "dir": [
+   0.86751,
+   -0.49742
+  ],
+  "n": [
+   -0.49742,
+   -0.86751
+  ],
+  "quelle": "vermessen aus Video IMG_8019, 50 bis 54 s"
  }
 ]

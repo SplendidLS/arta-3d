@@ -38,3 +38,11 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer del Pou Nou 16 (Seite Pou Nou) | 26 | 0 | Video IMG_8021, 0 bis 19 s |
 | Carrer del Pou Nou 18 | 6 | 0 | Video IMG_8021, 19 bis 28 s |
 | Carrer del Pou Nou 20 | 12 | 0 | Video IMG_8021, 30 bis 36 s |
+| Carrer Josep Sanxo de la Jordana 2 | 3 | 0 | Video IMG_8019, 0 bis 3 s |
+| Carrer Josep Sanxo de la Jordana 4 | 14 | 0 | Video IMG_8019, 3 bis 10 s |
+| Carrer Josep Sanxo de la Jordana 6 | 7 | 0 | Video IMG_8019, 10 bis 18 s |
+| Carrer Josep Sanxo de la Jordana 10 | 8 | 0 | Video IMG_8019, 23 bis 28 s |
+| Carrer Josep Sanxo de la Jordana 12 | 21 | 0 | Video IMG_8019, 28 bis 41 s |
+| Costa d'en Torreta 1 (Seite Jordana) | 6 | 0 | Video IMG_8019, 42 bis 47 s |
+| Carrer Josep Sanxo de la Jordana 16 | 6 | 0 | Video IMG_8019, 47 bis 50 s |
+| Carrer Josep Sanxo de la Jordana 18 | 11 | 0 | Video IMG_8019, 50 bis 54 s |
