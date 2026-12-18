@@ -654,9 +654,10 @@ function buildStreets(d) {
         for (const [x, z, y] of q) { pos.push(x, z, -y); col.push(c.r * 0.9, c.g * 0.9, c.b * 0.9); }
         walls.push([x1, y1, x2, y2]);
       } else {
-        const o = 0.12;
-        const q = [[x1 + nx, h1 + o, y1 + ny], [x1 - nx, h1 + o, y1 - ny], [x2 + nx, h2 + o, y2 + ny],
-                   [x1 - nx, h1 + o, y1 - ny], [x2 - nx, h2 + o, y2 - ny], [x2 + nx, h2 + o, y2 + ny]];
+        // Bandränder folgen dem Gelände auch quer zur Straße, damit die Straße nicht über Türen am Hang liegt
+        const o = 0.12, a1 = H(x1 + nx, y1 + ny), b1 = H(x1 - nx, y1 - ny), a2 = H(x2 + nx, y2 + ny), b2 = H(x2 - nx, y2 - ny);
+        const q = [[x1 + nx, a1 + o, y1 + ny], [x1 - nx, b1 + o, y1 - ny], [x2 + nx, a2 + o, y2 + ny],
+                   [x1 - nx, b1 + o, y1 - ny], [x2 - nx, b2 + o, y2 - ny], [x2 + nx, a2 + o, y2 + ny]];
         for (const [x, z, y] of q) { pos.push(x, z, -y); col.push(c.r, c.g, c.b); }
       }
     }
