@@ -45,7 +45,7 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer Josep Sanxo de la Jordana 18 | 27 | 0 | Video IMG_8019, 50 bis 54 s |
 | Plaça del Marxando 1 (Seite Rafel Blanes) | 53 | 0 | Video IMG_8038, 0 bis 18 s |
 | Carrer de Rafel Blanes 3 | 25 | 0 | Video IMG_8038, 18 bis 25 s |
-| Plaça del Trespolet 2 (Westseite) | 34 | 0 | Video IMG_8039, 0 bis 7 s |
+| Plaça del Trespolet 2 (Westseite) | 39 | 0 | Video IMG_8039, 0 bis 7 s |
 | Plaça del Trespolet 2 (Flachbau an der Placeta) | 36 | 0 | Video IMG_8039, 7 bis 18 s |
 | Plaça del Trespolet 3 | 58 | 0 | Video IMG_8039, 18 bis 25 s |
 | Plaça del Trespolet 4 (Westseite) | 16 | 0 | Video IMG_8039, 25 bis 31 s |
@@ -63,6 +63,6 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de na Batlessa 4 | 29 | 0 | Video IMG_8041, 34 bis 46 s |
 | Carrer d'es Sol 9 (Seite Rafel Blanes) | 45 | 0 | Video IMG_8042, 0 bis 9 s |
 | Carrer de Rafel Blanes 6 | 66 | 0 | Video IMG_8042, 9 bis 27 s |
-| Carrer de Rafel Blanes 11 und 13 | 39 | 0 | Video IMG_8038, 41 bis 50 s |
+| Carrer de Rafel Blanes 11 und 13 | 46 | 0 | Video IMG_8038, 41 bis 50 s |
 | Carrer de Rafel Blanes 9 | 24 | 0 | Video IMG_8038, 33 bis 41 s |
 | Carrer de Rafel Blanes 5 | 45 | 0 | Video IMG_8038, 26 bis 33 s |

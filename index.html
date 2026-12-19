@@ -460,10 +460,33 @@ const HOLZ_JS = "#6b4a2f";
 const GROUND_H = 3.4, UPPER_H = 3.1, BAY = 3.6;
 function roofZ(b, x, y) {
   const r = b.roof; if (!r) return b.top;
+  if (r.t === "w") { // Walmdach an Straßenecken: Dachflächen steigen von jeder Traufkante an, oben flach abgeschnitten
+    let d = 1e9; for (const [px, py, nx, ny] of r.L) d = Math.min(d, (x - px) * nx + (y - py) * ny);
+    return Math.min(r.R, r.E + r.s * Math.max(0, d));
+  }
   const d = Math.abs(-r.ay * (x - r.cx) + r.ax * (y - r.cy));
   return Math.max(r.E, r.R - r.s * d);
 }
 function sideOf(r, x, y) { return -r.ay * (x - r.cx) + r.ax * (y - r.cy); }
+function clipFn(ring, fn) { // behält den Teil mit fn >= 0 (fn linear)
+  const out = [], n = ring.length;
+  for (let k = 0; k < n; k++) {
+    const a = ring[k], b = ring[(k + 1) % n], da = fn(a[0], a[1]), db = fn(b[0], b[1]);
+    if (da >= 0) out.push(a);
+    if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  }
+  return out;
+}
+function walmParts(poly, r) {
+  const D = (L) => (x, y) => (x - L[0]) * L[2] + (y - L[1]) * L[3], cap = (r.R - r.E) / r.s, out = [];
+  r.L.forEach((Li, i) => {
+    out.push(poly.map(ring => { let q = ring.slice(0, -1);
+      r.L.forEach((Lj, j) => { if (j !== i) q = clipFn(q, (x, y) => D(Lj)(x, y) - D(Li)(x, y)); });
+      return clipFn(q, (x, y) => cap - D(Li)(x, y)); }).filter(q => q.length >= 3));
+  });
+  out.push(poly.map(ring => { let q = ring.slice(0, -1); for (const L of r.L) q = clipFn(q, (x, y) => D(L)(x, y) - cap); return q; }).filter(q => q.length >= 3));
+  return out;
+}
 function clipRing(ring, r, sign) { // Sutherland-Hodgman an der Firstlinie
   const out = [], n = ring.length;
   for (let k = 0; k < n; k++) {
@@ -511,7 +534,7 @@ function buildBuildings(d) {
           const open = !church && (ri > 0 || flags[k] !== 0) && !(FACADE_MODE === "nachbau" && ERFASST.has(b.ref));
           // Kante an der Firstlinie teilen, damit der Giebel stimmt
           let segs = [[ring[k], ring[k + 1]]];
-          if (b.roof) {
+          if (b.roof && b.roof.t !== "w") {
             const [a, e] = segs[0], da = sideOf(b.roof, a[0], a[1]), de = sideOf(b.roof, e[0], e[1]);
             if (da * de < 0) { const t = da / (da - de), m = [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t]; segs = [[a, m], [m, e]]; }
           }
@@ -575,7 +598,7 @@ function buildBuildings(d) {
         }
       });
       // Dach
-      const parts = b.roof ? [1, -1].map(sg => poly.map(r => clipRing(r.slice(0, -1), b.roof, sg)).filter(r => r.length >= 3)) : [poly.map(r => r.slice(0, -1))];
+      const parts = b.roof && b.roof.t === "w" ? walmParts(poly, b.roof) : b.roof ? [1, -1].map(sg => poly.map(r => clipRing(r.slice(0, -1), b.roof, sg)).filter(r => r.length >= 3)) : [poly.map(r => r.slice(0, -1))];
       const rc = b.roof ? c.copy(roofTile).multiplyScalar(0.9 + 0.2 * hv) : c.copy(roofFlat).multiplyScalar(0.95 + 0.08 * hv);
       for (const part of parts) {
         if (!part.length) continue;
@@ -854,7 +877,7 @@ function updateHud() {
     const addr = (inf.addresses || []).slice(0, 3).map(esc).join("<br>");
     const hgt = (b.roof ? b.roof.R : b.top) - b.ground;
     infoEl.innerHTML = `${addr ? "<b>" + addr + "</b><br>" : ""}${b.floors} Geschoss${b.floors > 1 ? "e" : ""} über Grund` +
-      `<br>Höhe ${hgt.toFixed(0)} m (${b.src === "LiDAR" ? "gemessen" : b.src === "Video" ? "aus Video" : "geschätzt"})${b.roof ? ", Satteldach" : ""}` +
+      `<br>Höhe ${hgt.toFixed(0)} m (${b.src === "LiDAR" ? "gemessen" : b.src === "Video" ? "aus Foto/Video" : "geschätzt"})${b.roof ? (b.roof.t === "w" ? ", Walmdach" : ", Satteldach") : ""}` +
       `${inf.year ? "<br>Baujahr " + inf.year : ""}${inf.use ? "<br>" + (USE[inf.use] || inf.use) : ""}` +
       `<br><span style="opacity:.7">Kataster ${b.ref}</span>` +
       (m.userData.param ? `<br><span style="opacity:.85">Fassade nachgebaut nach Foto (Taste P: Foto zeigen)</span>` : "") +
