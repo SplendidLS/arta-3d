@@ -64,3 +64,5 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de na Batlessa 8 | 3 | 0 | Video IMG_8041, 29 bis 31 s |
 | Carrer de na Batlessa 6 | 19 | 0 | Video IMG_8041, 31 bis 34 s |
 | Carrer de na Batlessa 4 | 29 | 0 | Video IMG_8041, 34 bis 46 s |
+| Carrer d'es Sol 9 (Seite Rafel Blanes) | 45 | 0 | Video IMG_8042, 0 bis 9 s |
+| Carrer de Rafel Blanes 6 | 63 | 0 | Video IMG_8042, 9 bis 27 s |

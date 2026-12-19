@@ -18596,5 +18596,1248 @@
    0.89588
   ],
   "quelle": "vermessen aus Video IMG_8041, 34 bis 46 s"
+ },
+ {
+  "name": "Carrer d'es Sol 9 (Seite Rafel Blanes)",
+  "wand": {
+   "farbe": "#dacaa6",
+   "material": "bruchstein"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 0.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 1.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.801,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 1.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.759,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 2.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.691,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 2.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.621,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 3.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.552,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 3.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.484,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 4.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.418,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 4.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.354,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 5.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.29,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 5.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.229,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 6.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.171,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 6.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.12,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 7.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.07,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 7.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 4.024,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 8.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.98,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 8.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.939,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 9.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.901,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 9.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.865,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 10.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.833,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 10.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.814,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 11.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 11.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 12.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 12.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 13.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 13.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 14.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 14.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 15.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 15.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 16.0,
+    "y": 0.0,
+    "w": 0.1,
+    "h": 3.81,
+    "farbe": "#b89c74",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.8,
+    "y": 2.763,
+    "w": 1.3,
+    "h": 1.1,
+    "laden": {
+     "farbe": "#4a3022",
+     "art": "offen"
+    },
+    "rahmen": "#efe9da",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#3a2e26",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 4.2,
+    "y": 0.836,
+    "w": 0.6,
+    "h": 1.2,
+    "farbe": "#4a3022",
+    "bogen": false,
+    "rahmen": "#cdbb98",
+    "rb": 0.08,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 6.0,
+    "y": 0.971,
+    "w": 0.5,
+    "h": 1.0,
+    "farbe": "#f2efe6",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 10.0,
+    "y": 1.917,
+    "w": 1.0,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#4a3022",
+     "art": "offen"
+    },
+    "rahmen": "#efe9da",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#3a2e26",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 14.5,
+    "y": 2.21,
+    "w": 0.5,
+    "h": 0.4,
+    "laden": null,
+    "rahmen": "#cdbb98",
+    "rb": 0.05,
+    "sims": false,
+    "gitter": true,
+    "glas": "#2a2620",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 2.4,
+    "y": 4.84,
+    "w": 1.6,
+    "h": 1.5,
+    "tiefe": 0.03,
+    "farbe": "#e3d6b8",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 2.4,
+    "y": 7.24,
+    "w": 1.6,
+    "h": 1.5,
+    "tiefe": 0.03,
+    "farbe": "#e3d6b8",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 2.9,
+    "y": 9.44,
+    "w": 0.5,
+    "h": 0.6,
+    "laden": {
+     "farbe": "#8d8388",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d6b8",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 10.0,
+    "y": 5.54,
+    "w": 0.8,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#8d8388",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d6b8",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 10.1,
+    "y": 8.14,
+    "w": 0.6,
+    "h": 0.7,
+    "laden": {
+     "farbe": "#8d8388",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d6b8",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 13.6,
+    "y": 5.54,
+    "w": 0.8,
+    "h": 1.0,
+    "laden": {
+     "farbe": "#8d8388",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d6b8",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 13.7,
+    "y": 8.14,
+    "w": 0.6,
+    "h": 0.7,
+    "laden": {
+     "farbe": "#8d8388",
+     "art": "lamellen"
+    },
+    "rahmen": "#e3d6b8",
+    "rb": 0.1,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241803ED3904S_part1",
+    "k": 1,
+    "u0": 0.0,
+    "u1": 1.0,
+    "d0": 0.0,
+    "d1": 0.0
+   }
+  ],
+  "z0": 126.95,
+  "z1": 137.0,
+  "W": 16.142,
+  "o": [
+   1519.22,
+   1713.47
+  ],
+  "dir": [
+   0.85989,
+   -0.51048
+  ],
+  "n": [
+   -0.51048,
+   -0.85989
+  ],
+  "quelle": "vermessen aus Video IMG_8042, 0 bis 9 s"
+ },
+ {
+  "name": "Carrer de Rafel Blanes 6",
+  "wand": {
+   "farbe": "#efe8d3",
+   "material": "putz"
+  },
+  "elemente": [
+   {
+    "typ": "feld",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 0.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 1.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.308,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 1.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.282,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 2.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.239,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 2.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.187,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 3.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.125,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 3.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 2.04,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 4.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.933,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 4.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.829,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 5.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.734,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 5.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.647,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 6.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.57,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 6.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.501,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 7.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.441,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 7.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.391,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 8.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.356,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 8.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.339,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 9.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.327,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 9.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.318,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 10.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 10.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 11.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 11.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 12.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.314,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 12.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.299,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 13.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.263,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 13.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.219,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 14.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.172,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 14.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.122,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 15.0,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.07,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 15.5,
+    "y": 0.0,
+    "w": 0.5,
+    "h": 1.016,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "feld",
+    "x": 16.0,
+    "y": 0.0,
+    "w": 0.3,
+    "h": 0.976,
+    "farbe": "#b9b6ad",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 0.0,
+    "y": 2.314,
+    "w": 0.4,
+    "h": 11.0,
+    "tiefe": 0.05,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 5.6,
+    "y": 1.639,
+    "w": 0.4,
+    "h": 11.0,
+    "tiefe": 0.05,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 10.2,
+    "y": 1.314,
+    "w": 0.4,
+    "h": 11.0,
+    "tiefe": 0.05,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 15.9,
+    "y": 0.98,
+    "w": 0.4,
+    "h": 11.0,
+    "tiefe": 0.05,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 4.374,
+    "h": 0.2,
+    "tiefe": 0.06,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "band",
+    "y": 8.074,
+    "h": 0.2,
+    "tiefe": 0.06,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.5,
+    "y": 2.167,
+    "w": 0.9,
+    "h": 1.5,
+    "laden": {
+     "farbe": "#4c6b63",
+     "art": "lamellen"
+    },
+    "rahmen": "#f8f6ef",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.5,
+    "y": 4.974,
+    "w": 0.9,
+    "h": 1.6,
+    "laden": {
+     "farbe": "#4c6b63",
+     "art": "lamellen"
+    },
+    "rahmen": "#f8f6ef",
+    "rb": 0.15,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 1.65,
+    "y": 9.074,
+    "w": 0.6,
+    "h": 0.8,
+    "laden": {
+     "farbe": "#4c6b63",
+     "art": "lamellen"
+    },
+    "rahmen": "#f8f6ef",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "tuer",
+    "x": 4.0,
+    "y": 1.019,
+    "w": 1.1,
+    "h": 2.6,
+    "farbe": "#24332f",
+    "bogen": false,
+    "rahmen": "#f8f6ef",
+    "rb": 0.2,
+    "oberlicht": false,
+    "laden": null,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.05,
+    "y": 4.874,
+    "w": 1.0,
+    "h": 1.8,
+    "laden": {
+     "farbe": "#4c6b63",
+     "art": "lamellen"
+    },
+    "rahmen": "#f8f6ef",
+    "rb": 0.18,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 3.85,
+    "y": 6.824,
+    "w": 1.4,
+    "h": 0.2,
+    "tiefe": 0.1,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 4.2,
+    "y": 8.674,
+    "w": 0.7,
+    "h": 0.7,
+    "laden": null,
+    "rahmen": "#f8f6ef",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2a2c2c",
+    "sprossen": true,
+    "quelle": "Video",
+    "bogen": true
+   },
+   {
+    "typ": "feld",
+    "x": 6.5,
+    "y": 0.856,
+    "w": 3.5,
+    "h": 6.9,
+    "farbe": "#6b5a48",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 6.9,
+    "y": 1.05,
+    "w": 0.55,
+    "h": 2.7,
+    "laden": null,
+    "rahmen": "#2a2a2a",
+    "rb": 0.03,
+    "sims": false,
+    "gitter": true,
+    "glas": "#3e3a34",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 7.85,
+    "y": 0.962,
+    "w": 0.55,
+    "h": 2.7,
+    "laden": null,
+    "rahmen": "#2a2a2a",
+    "rb": 0.03,
+    "sims": false,
+    "gitter": true,
+    "glas": "#3e3a34",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 8.8,
+    "y": 0.93,
+    "w": 0.55,
+    "h": 2.7,
+    "laden": null,
+    "rahmen": "#2a2a2a",
+    "rb": 0.03,
+    "sims": false,
+    "gitter": true,
+    "glas": "#3e3a34",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 6.5,
+    "y": 1.011,
+    "w": 0.35,
+    "h": 3.3,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 6.5,
+    "y": 5.574,
+    "w": 0.3,
+    "h": 2.4,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 7.55,
+    "y": 0.893,
+    "w": 0.35,
+    "h": 3.3,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 7.55,
+    "y": 5.574,
+    "w": 0.3,
+    "h": 2.4,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 8.55,
+    "y": 0.839,
+    "w": 0.35,
+    "h": 3.3,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 8.55,
+    "y": 5.574,
+    "w": 0.3,
+    "h": 2.4,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 9.6,
+    "y": 0.817,
+    "w": 0.35,
+    "h": 3.3,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 9.6,
+    "y": 5.574,
+    "w": 0.3,
+    "h": 2.4,
+    "tiefe": 0.35,
+    "farbe": "#f8f6ef",
+    "quelle": "Video"
+   },
+   {
+    "typ": "relief",
+    "x": 6.5,
+    "y": 4.574,
+    "w": 3.5,
+    "h": 1.0,
+    "tiefe": 0.3,
+    "farbe": "#e6d3a6",
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 8.0,
+    "y": 8.674,
+    "w": 0.6,
+    "h": 0.8,
+    "laden": null,
+    "rahmen": "#f8f6ef",
+    "rb": 0.12,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2a2c2c",
+    "sprossen": true,
+    "quelle": "Video",
+    "bogen": true
+   },
+   {
+    "typ": "tuer",
+    "x": 12.4,
+    "y": 0.685,
+    "w": 1.2,
+    "h": 2.6,
+    "farbe": "#24332f",
+    "bogen": false,
+    "rahmen": "#f8f6ef",
+    "rb": 0.15,
+    "oberlicht": false,
+    "laden": {
+     "farbe": "#2f3a36",
+     "art": "offen"
+    },
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.5,
+    "y": 4.874,
+    "w": 1.0,
+    "h": 1.8,
+    "laden": {
+     "farbe": "#4c6b63",
+     "art": "lamellen"
+    },
+    "rahmen": "#f8f6ef",
+    "rb": 0.18,
+    "sims": true,
+    "gitter": false,
+    "glas": "#2b3640",
+    "sprossen": true,
+    "quelle": "Video"
+   },
+   {
+    "typ": "fenster",
+    "x": 12.65,
+    "y": 8.674,
+    "w": 0.7,
+    "h": 0.7,
+    "laden": null,
+    "rahmen": "#f8f6ef",
+    "rb": 0.15,
+    "sims": false,
+    "gitter": false,
+    "glas": "#2a2c2c",
+    "sprossen": true,
+    "quelle": "Video",
+    "bogen": true
+   }
+  ],
+  "edges": [
+   {
+    "id": "0241802ED3904S_part1",
+    "k": 10,
+    "u0": 0.0,
+    "u1": 0.2893,
+    "d0": -0.0,
+    "d1": 0.0
+   },
+   {
+    "id": "0241802ED3904S_part2",
+    "k": 3,
+    "u0": 0.2893,
+    "u1": 0.6304,
+    "d0": 0.0,
+    "d1": -0.023
+   },
+   {
+    "id": "0241802ED3904S_part1",
+    "k": 3,
+    "u0": 0.6304,
+    "u1": 1.0,
+    "d0": -0.023,
+    "d1": -0.039
+   }
+  ],
+  "z0": 125.75,
+  "z1": 139.09,
+  "W": 16.325,
+  "o": [
+   1533.1,
+   1705.23
+  ],
+  "dir": [
+   0.88711,
+   -0.46155
+  ],
+  "n": [
+   -0.46155,
+   -0.88711
+  ],
+  "quelle": "vermessen aus Video IMG_8042, 9 bis 27 s"
  }
 ]
