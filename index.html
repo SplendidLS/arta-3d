@@ -281,10 +281,12 @@ function buildPlazas(d) {
 // Jede Fassade ist eine Liste von Elementen in Metern (x längs der Fassade, y über Gehweg). Der Viewer baut daraus
 // eine Wand mit echten Öffnungen, Laibungen, Rahmen, Läden, Simsen, Balkonen und Gesimsen.
 const PARAM = new Map(); // "Gebäudeteil:Kante" -> {f, e}
+let ERFASST = new Set();
 let FACADE_MODE = "nachbau"; // "nachbau" | "foto"
 try {
   const r = await fetch(BASE + "facades_param.json" + VQ);
-  if (r.ok) for (const f of await r.json()) for (const e of f.edges) PARAM.set(e.id + ":" + e.k, { f, e });
+ERFASST = new Set(); // Gebäude mit nachgebauter Fassade: übrige Wände ohne erfundene Fenster
+  if (r.ok) for (const f of await r.json()) for (const e of f.edges) { PARAM.set(e.id + ":" + e.k, { f, e }); ERFASST.add(e.id.split("_")[0]); }
 } catch (e) {}
 function noiseCanvas(draw) { const c = document.createElement("canvas"); c.width = c.height = 512; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const texPutz = noiseCanvas(g => {
@@ -506,7 +508,7 @@ function buildBuildings(d) {
       const flags = (b.exp && b.exp[pi]) || [];
       poly.forEach((ring, ri) => {
         for (let k = 0; k < ring.length - 1; k++) {
-          const open = !church && (ri > 0 || flags[k] !== 0);
+          const open = !church && (ri > 0 || flags[k] !== 0) && !(FACADE_MODE === "nachbau" && ERFASST.has(b.ref));
           // Kante an der Firstlinie teilen, damit der Giebel stimmt
           let segs = [[ring[k], ring[k + 1]]];
           if (b.roof) {
@@ -852,7 +854,7 @@ function updateHud() {
     const addr = (inf.addresses || []).slice(0, 3).map(esc).join("<br>");
     const hgt = (b.roof ? b.roof.R : b.top) - b.ground;
     infoEl.innerHTML = `${addr ? "<b>" + addr + "</b><br>" : ""}${b.floors} Geschoss${b.floors > 1 ? "e" : ""} über Grund` +
-      `<br>Höhe ${hgt.toFixed(0)} m (${b.src === "LiDAR" ? "gemessen" : "geschätzt"})${b.roof ? ", Satteldach" : ""}` +
+      `<br>Höhe ${hgt.toFixed(0)} m (${b.src === "LiDAR" ? "gemessen" : b.src === "Video" ? "aus Video" : "geschätzt"})${b.roof ? ", Satteldach" : ""}` +
       `${inf.year ? "<br>Baujahr " + inf.year : ""}${inf.use ? "<br>" + (USE[inf.use] || inf.use) : ""}` +
       `<br><span style="opacity:.7">Kataster ${b.ref}</span>` +
       (m.userData.param ? `<br><span style="opacity:.85">Fassade nachgebaut nach Foto (Taste P: Foto zeigen)</span>` : "") +

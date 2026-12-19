@@ -23,9 +23,7 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de la Rosa 3 (Platzseite) | 79 | 2 | https://www.mapillary.com/app/?pKey=1082812952212642 |
 | Carrer de Rafel Blanes 15 (Palast) | 146 | 0 | Video IMG_7978, 29 bis 47 s |
 | Carrer de Rafel Blanes 17 | 36 | 0 | Video IMG_7978, 17 bis 27 s |
-| Plaça del Trespolet 2 / Carrer de Rafel Blanes 13 | 42 | 0 | Video IMG_7978, 51 bis 60 s |
 | Carrer de Rafel Blanes 14 (Seite Rafel Blanes) | 83 | 2 | Video IMG_7977, 46 bis 57 s |
-| Carrer de Rafel Blanes 9 (Tür „11“) | 21 | 0 | Video IMG_7978, 61 bis 64 s |
 | Carrer de Rafel Blanes 5 (Garage, graue Läden) | 8 | 0 | Video IMG_7978, 65 bis 66 s |
 | Carrer Josep Sanxo de la Jordana 22 | 22 | 0 | Video IMG_8005, 0 bis 5 s |
 | Carrer Josep Sanxo de la Jordana 24 | 27 | 0 | Video IMG_8005, 5 bis 7 s |
@@ -65,4 +63,5 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Carrer de na Batlessa 6 | 19 | 0 | Video IMG_8041, 31 bis 34 s |
 | Carrer de na Batlessa 4 | 29 | 0 | Video IMG_8041, 34 bis 46 s |
 | Carrer d'es Sol 9 (Seite Rafel Blanes) | 45 | 0 | Video IMG_8042, 0 bis 9 s |
-| Carrer de Rafel Blanes 6 | 63 | 0 | Video IMG_8042, 9 bis 27 s |
+| Carrer de Rafel Blanes 6 | 66 | 0 | Video IMG_8042, 9 bis 27 s |
+| Carrer de Rafel Blanes 11 und 13 | 54 | 0 | Video IMG_8038, 40 bis 52 s |
