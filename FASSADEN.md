@@ -46,3 +46,21 @@ Aus Mapillary-Fotos vermessen (Lage, Größe und Art von Fenstern, Türen, Gesim
 | Costa d'en Torreta 1 (Seite Jordana) | 6 | 0 | Video IMG_8019, 42 bis 47 s |
 | Carrer Josep Sanxo de la Jordana 16 | 6 | 0 | Video IMG_8019, 47 bis 50 s |
 | Carrer Josep Sanxo de la Jordana 18 | 27 | 0 | Video IMG_8019, 50 bis 54 s |
+| Plaça del Marxando 1 (Seite Rafel Blanes) | 53 | 0 | Video IMG_8038, 0 bis 18 s |
+| Carrer de Rafel Blanes 3 | 25 | 0 | Video IMG_8038, 18 bis 25 s |
+| Plaça del Trespolet 2 (Westseite) | 27 | 0 | Video IMG_8039, 0 bis 7 s |
+| Plaça del Trespolet 2 (Flachbau an der Placeta) | 36 | 0 | Video IMG_8039, 7 bis 18 s |
+| Plaça del Trespolet 3 | 58 | 0 | Video IMG_8039, 18 bis 25 s |
+| Plaça del Trespolet 4 (Westseite) | 16 | 0 | Video IMG_8039, 25 bis 31 s |
+| Carrer de la Caritat 13 (Seite Hospital) | 13 | 0 | Video IMG_8040, 0 bis 2 s |
+| Carrer de l'Hospital 4 | 23 | 0 | Video IMG_8040, 2 bis 9 s |
+| Carrer de l'Hospital 6 | 4 | 0 | Video IMG_8040, 9 bis 12 s |
+| Carrer de l'Hospital 8 | 68 | 0 | Video IMG_8040, 12 bis 32 s |
+| Carrer de na Batlessa 18 | 30 | 0 | Video IMG_8041, 0 bis 6 s |
+| Carrer de na Batlessa 16 | 23 | 0 | Video IMG_8041, 6 bis 11 s |
+| Carrer de na Batlessa 14 | 24 | 0 | Video IMG_8041, 11 bis 18 s |
+| Carrer de na Batlessa 12 | 8 | 0 | Video IMG_8041, 18 bis 24 s |
+| Carrer de na Batlessa 10 | 9 | 0 | Video IMG_8041, 24 bis 29 s |
+| Carrer de na Batlessa 8 | 3 | 0 | Video IMG_8041, 29 bis 31 s |
+| Carrer de na Batlessa 6 | 19 | 0 | Video IMG_8041, 31 bis 34 s |
+| Carrer de na Batlessa 4 | 29 | 0 | Video IMG_8041, 34 bis 46 s |
